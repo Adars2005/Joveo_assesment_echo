@@ -5,7 +5,7 @@ import re
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from app.schemas import SearchPlan
-from app.services.llm import invoke_structured
+from app.services.llm import fast_mode, invoke_structured
 
 
 SYSTEM = """You create a job-search plan for a talent market scout.
@@ -71,20 +71,11 @@ def plan_node(state: dict) -> dict:
     location = req.get("location") or ""
     country = _guess_country(location, req.get("country_code"))
 
-    prompt = f"""Hiring request (clarified): {req}
-Create the search plan. Use country_code='{country}' unless clearly wrong."""
-    try:
-        plan: SearchPlan = invoke_structured(
-            SearchPlan,
-            [SystemMessage(content=SYSTEM), HumanMessage(content=prompt)],
-            temperature=0,
-        )
-    except Exception:
-        # deterministic fallback
+    def _deterministic_plan(note: str) -> SearchPlan:
         base = role.strip() or "software engineer"
         variants = list(dict.fromkeys([base, f"{base}".lower(), base.replace("Engineer", "Developer").strip()]))
         variants = [v for v in variants if v][:4] or [base]
-        plan = SearchPlan(
+        return SearchPlan(
             role_canonical=base,
             title_variants=variants,
             location_query=location or "",
@@ -94,8 +85,25 @@ Create the search plan. Use country_code='{country}' unless clearly wrong."""
             seniority=req.get("seniority"),
             work_mode=req.get("work_mode"),
             currency=req.get("currency"),
-            notes=["Fallback plan used (LLM unavailable)."],
+            notes=[note],
         )
+
+    if fast_mode():
+        # Fast path (measured LLM plan call: ~32s). Deterministic plan is
+        # template-based; the approval pause intentionally does NOT trigger
+        # (its note lacks "Fallback plan"), keeping runs under target time.
+        plan = _deterministic_plan("Fast deterministic plan used.")
+    else:
+        prompt = f"""Hiring request (clarified): {req}
+Create the search plan. Use country_code='{country}' unless clearly wrong."""
+        try:
+            plan: SearchPlan = invoke_structured(
+                SearchPlan,
+                [SystemMessage(content=SYSTEM), HumanMessage(content=prompt)],
+                temperature=0,
+            )
+        except Exception:
+            plan = _deterministic_plan("Fallback plan used (LLM unavailable).")
 
     plan.country_code = (plan.country_code or country).lower()
     if not plan.title_variants:

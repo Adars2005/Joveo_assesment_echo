@@ -95,6 +95,7 @@ def health():
     import os
 
     from app.services.demo_data import demo_enabled
+    from app.services.llm import fast_mode
     from app.tools.serpapi import serpapi_keys
 
     return {
@@ -107,6 +108,7 @@ def health():
         "serpapi_keys_count": len(serpapi_keys()),
         "adzuna_configured": bool(os.getenv("ADZUNA_APP_ID") and os.getenv("ADZUNA_APP_KEY")),
         "demo_data_enabled": demo_enabled(),
+        "fast_mode": fast_mode(),
     }
 
 
@@ -164,8 +166,16 @@ def create_run(payload: StartRunRequest):
     text = _compose_request_text(payload)
     if not text:
         raise HTTPException(status_code=400, detail="Please provide a hiring request (role + location).")
+    # Structured-field submissions (web form) skip the intake LLM parse entirely.
+    fields = None
+    if not payload.request_text.strip() and payload.role.strip() and payload.location.strip():
+        fields = {
+            "role": payload.role.strip(), "location": payload.location.strip(),
+            "seniority": payload.seniority.strip() or None, "work_mode": payload.work_mode.strip() or None,
+            "currency": payload.currency.strip() or None, "country_code": None,
+        }
     try:
-        result = start_run(text)
+        result = start_run(text, request_fields=fields)
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Run failed: {e}")
     state = result.get("state") or {}

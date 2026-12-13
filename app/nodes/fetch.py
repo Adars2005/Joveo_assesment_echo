@@ -69,41 +69,49 @@ def _run_tool_call_loop(plan: dict, max_calls: int = 6) -> tuple[list[dict[str, 
     return postings, errors
 
 
+def _fetch_title_pages(title: str, pages: int, location: str, country: str,
+                       max_days_old: int) -> tuple[list[dict[str, Any]], list[str]]:
+    """Fetch sequential pages for one title (SerpApi token chain / Adzuna pages)."""
+    found: list[dict[str, Any]] = []
+    errs: list[str] = []
+    token = None
+    for page in range(1, pages + 1):
+        res = search_jobs_api(
+            role=title, location=location, country=country, page=page,
+            results_per_page=25, max_days_old=max_days_old, next_page_token=token,
+        )
+        if res.get("ok"):
+            found.extend(res.get("postings") or [])
+            token = res.get("next_page_token")
+            if token is None and res.get("via", "").startswith("serpapi"):
+                break  # no further SerpApi pages for this title
+        else:
+            errs.append(f"Direct fetch '{title}' p{page}: {res.get('error')}")
+    return found, errs
+
+
 def _direct_fetch(plan: dict) -> tuple[list[dict[str, Any]], list[str]]:
-    """Deterministic fallback fetch using the plan."""
-    postings: list[dict[str, Any]] = []
-    errors: list[str] = []
+    """Deterministic fetch using the plan — titles fetched in parallel threads."""
+    from concurrent.futures import ThreadPoolExecutor
+
     titles = plan.get("title_variants") or [plan.get("role_canonical") or "engineer"]
     location = plan.get("location_query") or ""
     country = plan.get("country_code") or "us"
     max_days_old = int(plan.get("max_days_old") or 30)
     target = int(plan.get("target_postings") or 60)
 
-    for i, title in enumerate(titles[:4]):
-        pages = 3 if i == 0 else 1  # SerpApi is 10/page via next_page_token; Adzuna uses page numbers
-        token = None
-        for page in range(1, pages + 1):
+    tasks = [(t, 3 if i == 0 else 1) for i, t in enumerate(titles[:4])]
+    postings: list[dict[str, Any]] = []
+    errors: list[str] = []
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        futures = [ex.submit(_fetch_title_pages, t, p, location, country, max_days_old) for t, p in tasks]
+        for fut in futures:  # preserve title order in results
+            found, errs = fut.result()
+            postings.extend(found)
+            errors.extend(errs)
             if len(postings) >= target:
                 break
-            res = search_jobs_api(
-                role=title,
-                location=location,
-                country=country,
-                page=page,
-                results_per_page=25,
-                max_days_old=max_days_old,
-                next_page_token=token,
-            )
-            if res.get("ok"):
-                postings.extend(res.get("postings") or [])
-                token = res.get("next_page_token")
-                if token is None and res.get("via", "").startswith("serpapi"):
-                    break  # no further SerpApi pages for this title
-            else:
-                errors.append(f"Direct fetch '{title}' p{page}: {res.get('error')}")
-        if len(postings) >= target:
-            break
-    return postings, errors
+    return postings[: max(target, 0) + 50], errors
 
 
 def fetch_node(state: dict) -> dict:
@@ -118,8 +126,15 @@ def fetch_node(state: dict) -> dict:
     # If it already failed earlier in this run (e.g. LLM rate limit on the
     # first fetch, before broaden retries), don't re-hammer the model on
     # every retry — go straight to the deterministic fetch and say so once.
+    from app.services.llm import fast_mode
+
     tool_loop_failed_before = any("Tool-calling loop failed" in n for n in notes)
-    if tool_loop_failed_before:
+    if fast_mode() and not tool_loop_failed_before:
+        # Fast path: measured tool-loop rounds cost 10-30s+ each on free models.
+        # Deterministic parallel fetch of the same plan takes ~1-3s.
+        # (Full mode below retains the model-bound tool-calling loop.)
+        notes.append("Fast mode: deterministic parallel fetch (tool-calling loop skipped; set FAST_MODE=false for it).")
+    elif tool_loop_failed_before:
         notes.append("Tool-calling skipped (LLM unavailable earlier this run); using deterministic fetch only.")
     else:
         try:

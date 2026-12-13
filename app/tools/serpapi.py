@@ -198,17 +198,21 @@ def _fetch_with_key(
     if next_page_token:
         params["next_page_token"] = next_page_token
 
+    # Fast mode: fail over to the next key quickly instead of sleeping on
+    # 429 retries (measured: sleep ladder alone cost ~8s/run under quota).
+    _fast = os.getenv("FAST_MODE", "true").strip().lower() not in {"false", "0", "no"}
+    max_attempts = 2 if _fast else 3
     last_err = None
-    for attempt in range(3):
+    for attempt in range(max_attempts):
         try:
             with httpx.Client(timeout=30.0) as client:
                 resp = client.get(SERPAPI_URL, params=params)
             if resp.status_code == 429:
-                time.sleep(1.5 * (attempt + 1))
+                time.sleep(0.4 * (attempt + 1))
                 last_err = "SerpApi rate limited (429)."
                 continue
             if resp.status_code >= 500:
-                time.sleep(1.0 * (attempt + 1))
+                time.sleep(0.5 * (attempt + 1))
                 last_err = f"SerpApi server error {resp.status_code}."
                 continue
             if resp.status_code != 200:
@@ -233,7 +237,7 @@ def _fetch_with_key(
             }
         except Exception as e:  # noqa: BLE001
             last_err = str(e)
-            time.sleep(0.8 * (attempt + 1))
+            time.sleep((0.3 if _fast else 0.8) * (attempt + 1))
     return {"ok": False, "error": f"SerpApi request failed after retries: {last_err}", "postings": [], "count": 0}
 
 

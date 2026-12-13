@@ -74,7 +74,15 @@ def analyze_dispatch_node(state: dict) -> dict:
     if len(batches) > MAX_LLM_BATCHES:
         notes.append(f"Only first {MAX_LLM_BATCHES} batches were LLM-analyzed (cost/time cap); deterministic stats cover all {len(postings)} postings.")
 
-    slim_batches = [[_slim_posting(p) for p in batch] for batch in batches[:MAX_LLM_BATCHES]]
+    from app.services.llm import fast_mode
+
+    if fast_mode():
+        # Fast path: skip LLM batch extraction (measured 30s+/call on the
+        # configured free model); deterministic stats above are the evidence.
+        notes.append("Fast mode: LLM batch analysis skipped; deterministic stats used.")
+        slim_batches = []
+    else:
+        slim_batches = [[_slim_posting(p) for p in batch] for batch in batches[:MAX_LLM_BATCHES]]
     return {
         "market_stats": stats,
         "analysis_batches": slim_batches,

@@ -13,6 +13,7 @@ class _FakeLLM:
 
 
 def test_fallback_model_used_after_primary_fails(monkeypatch):
+    monkeypatch.setenv("FAST_MODE", "false")  # full mode exercises candidate rotation
     monkeypatch.setenv("OPENROUTER_MODEL", "primary/model")
     monkeypatch.setenv("OPENROUTER_FALLBACK_MODELS", "fallback/one, fallback/two")
     monkeypatch.setattr(llm.time, "sleep", lambda *_: None) if hasattr(llm, "time") else None
@@ -29,6 +30,7 @@ def test_fallback_model_used_after_primary_fails(monkeypatch):
 
 
 def test_all_models_fail_raises_last(monkeypatch):
+    monkeypatch.setenv("FAST_MODE", "false")
     monkeypatch.setenv("OPENROUTER_MODEL", "primary/model")
     monkeypatch.setenv("OPENROUTER_FALLBACK_MODELS", "fallback/one")
     import time

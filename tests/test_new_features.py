@@ -41,7 +41,8 @@ def test_memory_helpers_no_store():
 
 
 # --- Send fan-out ---
-def test_dispatch_sends_and_stats():
+def test_dispatch_sends_and_stats(monkeypatch):
+    monkeypatch.setenv("FAST_MODE", "false")  # fan-out logic lives in full mode
     state = {"deduped_postings": _postings(130), "raw_postings": _postings(130),
              "search_plan": {"country_code": "in"}, "request": {"role": "Data Analyst"}, "run_notes": []}
     out = analyze_dispatch_node(state)
@@ -54,7 +55,8 @@ def test_dispatch_sends_and_stats():
     assert [s.arg["batch_index"] for s in sends] == [0, 1, 2]
 
 
-def test_dispatch_caps_llm_batches_but_stats_cover_all():
+def test_dispatch_caps_llm_batches_but_stats_cover_all(monkeypatch):
+    monkeypatch.setenv("FAST_MODE", "false")
     state = {"deduped_postings": _postings(250), "raw_postings": _postings(250),
              "search_plan": {"country_code": "in"}, "request": {}, "run_notes": []}
     out = analyze_dispatch_node(state)

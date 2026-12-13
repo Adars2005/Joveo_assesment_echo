@@ -92,7 +92,8 @@ def _extract_interrupt(result: dict) -> dict | None:
     return {"message": str(value), "questions": []}
 
 
-def start_run(raw_request: str, thread_id: str | None = None, run_name: str | None = None) -> dict[str, Any]:
+def start_run(raw_request: str, thread_id: str | None = None, run_name: str | None = None,
+              request_fields: dict[str, Any] | None = None) -> dict[str, Any]:
     tid = thread_id or f"run_{uuid.uuid4().hex[:10]}"
     config = {"configurable": {"thread_id": tid}}
     initial = {
@@ -103,6 +104,9 @@ def start_run(raw_request: str, thread_id: str | None = None, run_name: str | No
         "thread_id": tid,
         "status": "running",
     }
+    if request_fields and request_fields.get("role") and request_fields.get("location"):
+        # Structured UI fields: intake uses them directly (no LLM parse call).
+        initial["request"] = {**request_fields, "raw_text": raw_request}
     result = GRAPH.invoke(initial, config=config)
     interrupt_payload = _extract_interrupt(result)
     state = dict(result)

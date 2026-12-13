@@ -4,7 +4,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.types import interrupt
 
 from app.schemas import ClarityDecision, HiringRequest
-from app.services.llm import invoke_structured
+from app.services.llm import fast_mode, invoke_structured
 
 
 SYSTEM = """You are a hiring-intake assistant. Decide if a hiring market request is clear enough to search job postings.
@@ -19,6 +19,33 @@ Also infer country_code when confident (Adzuna codes: us, gb, in, au, ca, de, fr
 """
 
 
+_GENERIC_ROLES = {"engineer", "developer", "analyst", "manager", "consultant", "designer", "scientist"}
+_BROAD_LOCATIONS = {"texas", "california", "india", "europe", "us", "usa", "uk", "america", "florida", "washington", "new york state"}
+
+
+def _heuristic_decision(req: dict, reason_prefix: str) -> ClarityDecision:
+    """Deterministic clarity rules (same logic as the old LLM-failure fallback).
+
+    Clear: specific multi-word role + specific location. Ambiguous: missing
+    fields, a bare generic role ("engineer"), or a broad-region location.
+    """
+    role = (req.get("role") or "").strip()
+    location = (req.get("location") or "").strip()
+    questions: list[str] = []
+    role_l = role.lower()
+    if not role or role_l in _GENERIC_ROLES or (len(role_l.split()) == 1 and role_l in _GENERIC_ROLES):
+        questions.append("Which specific role/function do you mean (e.g., software engineer, civil engineer, data analyst)?")
+    if not location or location.lower() in _BROAD_LOCATIONS:
+        questions.append(
+            f"Which city or metro area in {location or 'that region'} should we focus on (or should we use the whole region)?"
+        )
+    return ClarityDecision(
+        is_clear=len(questions) == 0,
+        questions=questions[:3],
+        reason=f"{reason_prefix} (role='{role}', location='{location}').",
+    )
+
+
 def clarify_router_node(state: dict) -> dict:
     req = state.get("request") or {}
     raw = req.get("raw_text") or state.get("raw_request") or ""
@@ -26,29 +53,23 @@ def clarify_router_node(state: dict) -> dict:
     if state.get("is_clear") and state.get("clarification_answers"):
         return {}
 
-    try:
-        decision: ClarityDecision = invoke_structured(
-            ClarityDecision,
-            [
-                SystemMessage(content=SYSTEM),
-                HumanMessage(content=f"Hiring request: {raw}\nParsed so far: {req}"),
-            ],
-            temperature=0,
-        )
-    except Exception as e:
-        # safe fallback: if role or location missing, ask; else proceed
-        role = (req.get("role") or "").strip()
-        location = (req.get("location") or "").strip()
-        questions = []
-        if not role or role.lower() in {"engineer", "developer", "analyst", "manager"}:
-            questions.append("Which specific role/function do you mean (e.g., software engineer, civil engineer, data analyst)?")
-        if not location or len(location.split()) <= 1 and location.lower() in {"texas", "california", "india", "europe", "us", "usa", "uk"}:
-            questions.append(f"Which city or metro area in {location or 'that region'} should we focus on (or should we use the whole region)?")
-        decision = ClarityDecision(
-            is_clear=len(questions) == 0,
-            questions=questions[:3],
-            reason=f"Fallback clarity check used ({e.__class__.__name__}).",
-        )
+    if fast_mode():
+        # Fast path: heuristic decides instantly (measured LLM call: ~30s).
+        # Grey-zone default is "clear" — the broaden/relevance stages protect
+        # quality if the search turns out thin.
+        decision = _heuristic_decision(req, "Fast heuristic clarity check")
+    else:
+        try:
+            decision: ClarityDecision = invoke_structured(
+                ClarityDecision,
+                [
+                    SystemMessage(content=SYSTEM),
+                    HumanMessage(content=f"Hiring request: {raw}\nParsed so far: {req}"),
+                ],
+                temperature=0,
+            )
+        except Exception as e:
+            decision = _heuristic_decision(req, f"Fallback clarity check used ({e.__class__.__name__})")
 
     # Normalize questions
     questions = [q.strip() for q in (decision.questions or []) if q.strip()][:3]

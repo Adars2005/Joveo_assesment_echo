@@ -185,18 +185,41 @@ def _fallback_brief(state: dict) -> MarketBrief:
     )
 
 
+def _invoke_brief_with_budget(ground: dict) -> MarketBrief:
+    """One brief LLM attempt. In fast mode, enforce a hard wall-clock budget
+    with a worker thread (SDK timeouts proved unreliable: an 8s timeout
+    still took 17s measured) — on expiry the caller falls back instantly."""
+    import os
+    from concurrent.futures import ThreadPoolExecutor
+    from concurrent.futures import TimeoutError as FutureTimeout
+
+    from app.services.llm import fast_mode
+
+    messages = [
+        SystemMessage(content=SYSTEM),
+        HumanMessage(content="Create the MarketBrief from this ground truth evidence:\n" + json.dumps(ground, ensure_ascii=False)),
+    ]
+    if not fast_mode():
+        return invoke_structured(MarketBrief, messages, temperature=0.2)
+    try:
+        budget = float(os.getenv("FAST_BRIEF_TIMEOUT", "6"))
+    except ValueError:
+        budget = 6.0
+    ex = ThreadPoolExecutor(max_workers=1)
+    try:
+        fut = ex.submit(invoke_structured, MarketBrief, messages, temperature=0.2)
+        return fut.result(timeout=budget)
+    except FutureTimeout as e:
+        raise TimeoutError(f"fast brief budget {budget}s exceeded") from e
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
+
+
 def brief_node(state: dict) -> dict:
     ground = _build_ground_truth(state)
     notes = list(state.get("run_notes") or [])
     try:
-        brief: MarketBrief = invoke_structured(
-            MarketBrief,
-            [
-                SystemMessage(content=SYSTEM),
-                HumanMessage(content="Create the MarketBrief from this ground truth evidence:\n" + json.dumps(ground, ensure_ascii=False)),
-            ],
-            temperature=0.2,
-        )
+        brief: MarketBrief = _invoke_brief_with_budget(ground)
     except Exception as e:
         notes.append(f"LLM brief generation failed ({e.__class__.__name__}); used deterministic fallback brief.")
         brief = _fallback_brief({**state, "run_notes": notes})
