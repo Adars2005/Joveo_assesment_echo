@@ -169,13 +169,19 @@ def fetch_node(state: dict) -> dict:
     from app.services.normalize import filter_relevant_by_title
 
     role_for_filter = (state.get("request") or {}).get("role") or plan.get("role_canonical") or ""
-    kept, dropped_sample = filter_relevant_by_title(deduped, role_for_filter)
+    seniority_for_filter = (state.get("request") or {}).get("seniority") or plan.get("seniority")
+    kept, dropped_sample, seniority_applied = filter_relevant_by_title(deduped, role_for_filter, seniority_for_filter)
     if kept and len(kept) < len(deduped):
         notes.append(
             f"Relevance filter (title must evidence '{role_for_filter}'): kept {len(kept)} of {len(deduped)} deduped postings; "
             f"dropped examples: {dropped_sample}."
         )
         deduped = kept
+    if seniority_applied:
+        notes.append(
+            f"Seniority filter ({seniority_for_filter}): kept only intern-titled postings ({len(deduped)} remain) "
+            f"so salary/skill stats reflect intern roles, not senior titles."
+        )
     elif not kept and deduped:
         notes.append(
             f"Relevance filter for '{role_for_filter}' kept 0 of {len(deduped)} postings; retained all fetched postings "

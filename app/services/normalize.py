@@ -177,7 +177,38 @@ def extract_salary_obs(posting: dict[str, Any], default_currency: str = "USD") -
 GENERIC_ROLE_TOKENS = {"engineer", "developer", "analyst", "manager", "consultant", "specialist", "executive", "associate", "senior", "sr", "junior", "jr", "lead", "principal", "staff", "trainee", "the", "and", "for", "in", "of", "a", "an"}
 
 
-def filter_relevant_by_title(postings: list[dict[str, Any]], role: str) -> tuple[list[dict[str, Any]], list[str]]:
+def clean_location(text: str) -> str:
+    """Strip parenthetical fragments that corrupt location matching.
+
+    Validated bug: intake fallback produced location 'Hyderabad (intern'
+    and SerpApi rejected it (HTTP 400 unsupported location) -> 0 postings.
+    """
+    t = re.sub(r"\([^)]*\)", " ", text or "")
+    t = t.split("(", 1)[0]
+    t = re.sub(r"\s+", " ", t).strip(" ,;:")
+    return t
+
+
+# Distinctive-token synonyms: an "AI" role evidences in titles like
+# "Machine Learning Intern" / "Artificial Intelligence Intern" too.
+_TOKEN_SYNONYMS = {
+    "ai": [r"ai", r"ml", r"artificial intelligence", r"machine learning"],
+    "ml": [r"ml", r"ai", r"machine learning"],
+}
+
+
+def _token_in_title(token: str, title_l: str) -> bool:
+    patterns = _TOKEN_SYNONYMS.get(token)
+    if patterns:
+        return any(re.search(rf"\b{re.escape(p)}\b", title_l) for p in patterns)
+    if any(c in token for c in "+#"):
+        return token in title_l
+    return re.search(rf"\b{re.escape(token)}\b", title_l) is not None
+
+
+def filter_relevant_by_title(
+    postings: list[dict[str, Any]], role: str, seniority: str | None = None
+) -> tuple[list[dict[str, Any]], list[str], bool]:
     """Keep only postings whose title evidences the requested role.
 
     Jobs APIs return loosely-matched results (e.g. generic IT-services
@@ -186,23 +217,33 @@ def filter_relevant_by_title(postings: list[dict[str, Any]], role: str) -> tuple
     *distinctive* token of the role (all tokens except generic ones like
     engineer/analyst) must appear in the posting title, or the full phrase
     / role acronym must. Roles with no distinctive token keep everything.
-    Returns (kept, dropped_titles_sample).
+    If seniority is intern-like, a second pass keeps only intern-titled
+    postings when any exist (validated bug: intern searches returned
+    senior-titled evidence with senior salaries).
+    Returns (kept, dropped_titles_sample, seniority_filter_applied).
     """
     tokens = [t for t in re.findall(r"[a-z0-9+#]+", (role or "").lower()) if len(t) > 1]
     distinctive = [t for t in tokens if t not in GENERIC_ROLE_TOKENS]
     if not distinctive or not postings:
-        return list(postings), []
+        return list(postings), [], False
     phrase = " ".join(tokens)
     acronym = "".join(t[0] for t in tokens)
     kept, dropped = [], []
     for p in postings:
         title_l = (p.get("title") or "").lower()
         acronym_hit = len(tokens) >= 2 and re.search(rf"\b{re.escape(acronym)}\b", title_l)
-        if phrase in title_l or acronym_hit or all(d in title_l for d in distinctive):
+        if phrase in title_l or acronym_hit or all(_token_in_title(d, title_l) for d in distinctive):
             kept.append(p)
         elif len(dropped) < 5:
             dropped.append(p.get("title") or "?")
-    return kept, dropped
+
+    applied = False
+    sen_l = (seniority or "").lower()
+    if kept and any(k in sen_l for k in ["intern", "fresher", "trainee", "entry"]):
+        sub = [p for p in kept if re.search(r"\b(intern|internship|trainee|fresher)\b", (p.get("title") or "").lower())]
+        if sub:
+            kept, applied = sub, True
+    return kept, dropped, applied
 
 
 def extract_skills_from_text(text: str) -> list[str]:

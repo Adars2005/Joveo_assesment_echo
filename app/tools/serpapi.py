@@ -177,11 +177,14 @@ def search_google_jobs(
     if gl:
         params["gl"] = gl
     if location:
-        loc = location
+        # Strip parenthetical fragments (SerpApi 400s on "Hyderabad (intern").
+        loc = re.sub(r"\s*\([^)]*\)", "", location).split("(", 1)[0].strip(" ,;:")
+        loc = re.sub(r"\s+", " ", loc)
         # Disambiguate places whose country SerpApi cannot express via gl.
         if (country or "").lower() == "nz" and "new zealand" not in loc.lower():
             loc = f"{loc}, New Zealand"
-        params["location"] = loc
+        if loc:
+            params["location"] = loc
     if next_page_token:
         params["next_page_token"] = next_page_token
 

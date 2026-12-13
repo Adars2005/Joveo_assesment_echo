@@ -1,4 +1,4 @@
-from app.services.normalize import canonical_skill, dedupe_postings, filter_relevant_by_title, normalize_salary_to_annual
+from app.services.normalize import canonical_skill, clean_location, dedupe_postings, filter_relevant_by_title, normalize_salary_to_annual
 
 
 def test_dedupe_by_source_id():
@@ -31,9 +31,33 @@ def test_relevance_filter_drops_loose_matches():
         {"title": "Data Analyst"},
         {"title": "Business Analyst"},
     ]
-    kept, dropped = filter_relevant_by_title(postings, "Forward Deployed Engineer")
+    kept, dropped, _a = filter_relevant_by_title(postings, "Forward Deployed Engineer")
     assert [p["title"] for p in kept] == ["Forward Deployed Engineer (GovTech)"]
     assert len(dropped) == 4
 
-    kept2, _ = filter_relevant_by_title(postings, "Data Analyst")
+    kept2, _, _a2 = filter_relevant_by_title(postings, "Data Analyst")
     assert [p["title"] for p in kept2] == ["Data Analyst"]  # Business Analyst dropped: no "data" token
+
+
+def test_clean_location_and_ai_synonyms():
+    assert clean_location("Hyderabad (intern") == "Hyderabad"
+    assert clean_location("Hyderabad (intern, Remote)") == "Hyderabad"
+    assert clean_location("Bangalore") == "Bangalore"
+
+    intern_titles = [
+        {"title": "Machine Learning Intern"},
+        {"title": "Artificial Intelligence Intern"},
+        {"title": "AI/ML Intern"},
+        {"title": "Data Science Intern"},
+    ]
+    kept, _, _a3 = filter_relevant_by_title(intern_titles, "AI Engineer intern")
+    # AI synonyms (ML / Artificial Intelligence) now evidence the "ai" token;
+    # Data Science Intern still drops (no AI evidence in title).
+    assert [p["title"] for p in kept] == [
+        "Machine Learning Intern", "Artificial Intelligence Intern", "AI/ML Intern"]
+
+    # Seniority pass: intern searches keep only intern-titled evidence.
+    mixed = [{"title": "AI Intern"}, {"title": "Senior AI Engineer"}, {"title": "Machine Learning Intern"}]
+    kept3, _, applied3 = filter_relevant_by_title(mixed, "AI Engineer", seniority="intern")
+    assert applied3 is True
+    assert [p["title"] for p in kept3] == ["AI Intern", "Machine Learning Intern"]

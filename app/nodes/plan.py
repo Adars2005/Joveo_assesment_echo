@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from app.schemas import SearchPlan
@@ -98,6 +100,31 @@ Create the search plan. Use country_code='{country}' unless clearly wrong."""
     plan.country_code = (plan.country_code or country).lower()
     if not plan.title_variants:
         plan.title_variants = [plan.role_canonical]
+    # Defense in depth: never let parenthetical fragments reach the jobs API
+    # location parameter (SerpApi rejects "Hyderabad (intern" with HTTP 400).
+    from app.services.normalize import clean_location
+
+    plan.location_query = clean_location(plan.location_query or location or "")
+    plan.title_variants = [clean_location(v) for v in plan.title_variants if clean_location(v)] or [plan.role_canonical]
+
+    # Intern intent must be in the queried titles, not just seniority metadata:
+    # searching only "AI Engineer" returns senior roles (validated live).
+    wants_intern = (
+        (req.get("seniority") or "").lower().find("intern") >= 0
+        or (plan.seniority or "").lower().find("intern") >= 0
+        or "intern" in (plan.role_canonical or "").lower()
+    )
+    if wants_intern:
+        core = re.sub(r"\b(intern|internship|junior|senior|fresher)\b", "", (plan.role_canonical or ""), flags=re.I).strip()
+        core = re.sub(r"\s+", " ", core).strip(" ,-")
+        intern_variants = [f"{core} Intern", core.replace("Engineer", "Intern").strip()]
+        if re.search(r"\bai\b", core, flags=re.I):
+            intern_variants += ["Machine Learning Intern", "Artificial Intelligence Intern"]
+        fresh = [v for v in intern_variants if v and v not in plan.title_variants]
+        # Intern variants FIRST: deterministic fetch only queries the first
+        # few variants, and the generic (senior) query would crowd them out.
+        plan.title_variants = fresh + [v for v in plan.title_variants if v not in fresh]
+        plan.title_variants = plan.title_variants[:6]
     notes = list(state.get("run_notes") or [])
     notes.append(f"Search plan: titles={plan.title_variants}, location='{plan.location_query}', country={plan.country_code}, max_days_old={plan.max_days_old}.")
     return {

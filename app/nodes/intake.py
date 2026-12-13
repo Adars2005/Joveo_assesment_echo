@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import re
+
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from app.schemas import HiringRequest
 from app.services.llm import invoke_structured
+from app.services.normalize import clean_location
 
 
 SYSTEM = """You extract a hiring market request into structured fields.
@@ -29,11 +32,29 @@ def intake_node(state: dict) -> dict:
         if not parsed.raw_text:
             parsed.raw_text = raw
     except Exception:
-        # heuristic fallback
-        parts = [p.strip() for p in raw.split(",") if p.strip()]
+        # Heuristic fallback (LLM unavailable, e.g. free-tier rate limit).
+        # Must survive BOTH formats: "Role, City (intern, Remote)" (legacy UI)
+        # and "Role, City, intern, Remote" (current UI). Regression: the old
+        # comma-split turned location into "Hyderabad (intern" -> SerpApi 400.
+        paren = re.search(r"\(([^)]*)\)", raw)
+        paren_details = [d.strip() for d in (paren.group(1).split(",") if paren else []) if d.strip()]
+        base = re.sub(r"\([^)]*\)", "", raw).split("(", 1)[0].strip().strip(",")
+        parts = [p.strip() for p in base.split(",") if p.strip()]
         role = parts[0] if parts else raw
-        location = parts[1] if len(parts) > 1 else ""
-        parsed = HiringRequest(role=role, location=location, raw_text=raw)
+        location = clean_location(parts[1]) if len(parts) > 1 else ""
+        seniority = work_mode = currency = None
+        for extra in paren_details + parts[2:]:
+            el = extra.lower().strip()
+            if any(w in el for w in ["intern", "junior", "senior", "lead", "principal", "fresher", "entry"]) and not seniority:
+                seniority = extra.strip().title()
+            elif any(w in el for w in ["remote", "hybrid", "on-site", "onsite", "on site", "wfh"]) and not work_mode:
+                work_mode = extra.strip().title()
+            else:
+                m = re.search(r"\b(usd|inr|gbp|eur|aud|cad|nzd|sgd)\b", el)
+                if m and not currency:
+                    currency = m.group(1).upper()
+        parsed = HiringRequest(role=role.strip(), location=location, seniority=seniority,
+                               work_mode=work_mode, currency=currency, raw_text=raw)
 
     notes = list(state.get("run_notes") or [])
     notes.append(f"Request intake: role='{parsed.role}', location='{parsed.location}'.")

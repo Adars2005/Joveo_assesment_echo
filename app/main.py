@@ -55,10 +55,11 @@ def _compose_request_text(payload: StartRunRequest) -> str:
         details.append(payload.work_mode.strip())
     if payload.currency.strip():
         details.append(f"currency {payload.currency.strip()}")
-    base = ", ".join([p for p in parts if p])
-    if details:
-        base = f"{base} ({', '.join(details)})" if base else ", ".join(details)
-    return base.strip()
+    # Comma-join everything (no parentheses): the heuristic intake fallback
+    # splits on commas, and "(intern, Remote)" used to corrupt the location
+    # into "Hyderabad (intern" -> SerpApi HTTP 400 unsupported location.
+    all_parts = [p for p in parts if p] + details
+    return ", ".join(all_parts).strip()
 
 
 def _slim_state(state: dict[str, Any]) -> dict[str, Any]:
