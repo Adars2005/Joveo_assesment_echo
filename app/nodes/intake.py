@@ -16,7 +16,7 @@ country_code should be an Adzuna country code like us, gb, in, au, ca, de, fr, n
 """
 
 
-def intake_node(state: dict) -> dict:
+def intake_node(state: dict, store=None) -> dict:
     raw = (state.get("raw_request") or "").strip()
     if not raw:
         # fallback from request dict
@@ -58,6 +58,21 @@ def intake_node(state: dict) -> dict:
 
     notes = list(state.get("run_notes") or [])
     notes.append(f"Request intake: role='{parsed.role}', location='{parsed.location}'.")
+
+    # Long-term memory (LangGraph Store): apply remembered preferences to
+    # fields the user didn't specify this run, then remember any new ones.
+    from app.services.memory import apply_preferences, get_preferences, save_preferences
+
+    req_dict = parsed.model_dump()
+    applied = apply_preferences(req_dict, get_preferences(store))
+    if applied:
+        notes.append(f"Remembered preference applied: {', '.join(f'{k}={req_dict[k]}' for k in applied)}.")
+    before = get_preferences(store)
+    merged = save_preferences(store, {k: req_dict.get(k) for k in ("currency", "work_mode", "country_code")})
+    newly = [k for k in ("currency", "work_mode", "country_code") if req_dict.get(k) and before.get(k) != merged.get(k)]
+    if newly:
+        notes.append(f"Preference remembered for next runs: {', '.join(f'{k}={merged[k]}' for k in newly)}.")
+    parsed = HiringRequest(**req_dict)
     return {
         "request": parsed.model_dump(),
         "run_notes": notes,

@@ -1,13 +1,14 @@
-fastapi==0.115.6
-uvicorn[standard]==0.34.0
-langgraph==0.2.60
-langchain==0.3.14
-langchain-openai==0.3.0
-# ^ used for OpenRouter (OpenAI-compatible endpoint, see app/services/llm.py)
-pydantic==2.10.4
-python-dotenv==1.0.1
-httpx==0.28.1
-typer==0.15.1
-rich==13.9.4
-pytest==8.3.4
-ruff==0.8.4
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.34,<1.0
+langgraph>=1.0,<2.0
+langgraph-checkpoint-sqlite>=2.0,<4.0
+langchain>=1.0,<2.0
+langchain-openai>=1.0,<2.0
+# ^ ChatOpenAI pointed at OpenRouter's OpenAI-compatible endpoint (see app/services/llm.py)
+pydantic>=2.10,<3.0
+python-dotenv>=1.0,<2.0
+httpx>=0.28,<1.0
+typer>=0.15,<1.0
+rich>=13.9,<15.0
+pytest>=8.3,<10.0
+ruff>=0.8,<1.0

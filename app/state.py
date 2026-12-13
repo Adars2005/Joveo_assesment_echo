@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Any, TypedDict
+import operator
+from typing import Annotated, Any, TypedDict
 
 
 class AgentState(TypedDict, total=False):
@@ -36,7 +37,11 @@ class AgentState(TypedDict, total=False):
 
     # Analysis: LLM batch outputs are kept for audit; market_stats is the
     # deterministic ground truth (counts/medians/skill frequencies in Python).
-    batch_analyses: list[dict[str, Any]]  # per-batch BatchAnalysis dicts (60 postings/batch)
+    # batch_analyses uses an append reducer so parallel Send branches merge.
+    batch_analyses: Annotated[list[dict[str, Any]], operator.add]  # per-batch BatchAnalysis dicts (60 postings/batch)
+    analysis_batches: list[list[dict[str, Any]]]  # slim postings per batch, set by analyze_dispatch for Send fan-out
+    batch_index: int  # Send branch payload: which batch this branch owns
+    batch_postings: list[dict[str, Any]]  # Send branch payload: slim postings for this batch
     market_stats: dict[str, Any]  # MarketStats: relevant count, employers, salary median/P25/P75, disclosure, top skills
 
     # Output: the same brief in structured and rendered form.

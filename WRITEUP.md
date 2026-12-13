@@ -44,10 +44,18 @@ postings even if only the first batches get LLM analysis.
   the demo is honest offline and live with keys.
 - **Vague answers:** merged best-effort via LLM (or keyword fallback), recorded
   as assumptions in run notes.
-- **MemorySaver:** restart loses paused threads (documented upgrade: SQLite).
+- **Checkpointer:** default MemorySaver loses paused threads on restart;
+  `CHECKPOINTER=sqlite` makes local threads durable. On serverless a cold
+  start between pause and resume can still drop the thread (per-instance
+  storage) — clear runs/exports unaffected.
+- **Provider coverage:** Google Jobs (SerpApi) has no NZ coverage (validated
+  live: any Auckland title returns zero; `gl=nz` is rejected). The agent
+  reports honest zero evidence; Adzuna fallback covers NZ when keyed.
 
 ## What's next
-SQLite checkpointer + optional plan-approval pause; `Send` for parallel batch
-analysis; embedding-based relevance filtering; multi-currency conversion;
-deploy the FastAPI UI. Core first — graph, HITL, tool calling, structured
-output, samples — was the priority throughout.
+Embedding-based relevance filtering (current title-token heuristic is
+deliberately conservative); multi-currency conversion; a managed Postgres
+checkpointer + Store backend for multi-instance serving; `Send` is already
+used for batch fan-out — next would be streaming partial results to the UI.
+Core first — graph, HITL, tool calling, structured output, samples — was the
+priority throughout and remains the submission's strength.

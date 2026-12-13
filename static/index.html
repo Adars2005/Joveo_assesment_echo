@@ -219,6 +219,21 @@
         <button class="btn btn-primary" id="resumeBtn" onclick="resumeRun()">Resume with answers</button>
         <div id="resumeError"></div>
       </div>
+
+      <div class="card hidden" id="planCard">
+        <b>Paused — approve the search plan</b>
+        <p class="muted small">The plan was drafted without the LLM, so please check it before fetching. Edit anything, then approve.</p>
+        <div id="planSummary"></div>
+        <label class="fl">Title variants (comma-separated)</label><input type="text" id="planTitles">
+        <div class="grid2">
+          <div><label class="fl">Location</label><input type="text" id="planLocation"></div>
+          <div><label class="fl">Max days old</label><input type="text" id="planDays"></div>
+        </div>
+        <div style="height:12px"></div>
+        <button class="btn btn-primary" id="approvePlanBtn" onclick="resumePlan(false)">Approve plan &amp; fetch</button>
+        <button class="btn btn-outline btn-sm" style="width:100%;margin-top:8px" onclick="resumePlan(true)">Apply edits &amp; fetch</button>
+        <div id="planError"></div>
+      </div>
     </div>
   </section>
 
@@ -382,7 +397,7 @@ function renderRecent(){
 async function startRun(){
   const role = $("fRole").value.trim(), location = $("fLocation").value.trim();
   if(!role || !location){ $("scoutError").innerHTML = '<div class="errbox">Add a role and a location to run a scout.</div>'; return; }
-  $("scoutError").innerHTML = ""; $("clarifyCard").classList.add("hidden");
+  $("scoutError").innerHTML = ""; $("clarifyCard").classList.add("hidden"); $("planCard").classList.add("hidden");
   $("runBtn").disabled = true; $("runBtn").textContent = "Running…"; markStep(0);
   $("scoutStatus").textContent = "Intake → plan → fetch → analyze…";
   try{
@@ -392,13 +407,9 @@ async function startRun(){
     if(!res.ok) throw new Error(data.detail || "Run failed");
     currentThread = data.thread_id;
     if(data.status === "paused"){
-      currentQuestions = (data.interrupt && data.interrupt.questions) || [];
-      $("clarifyQuestions").innerHTML = currentQuestions.map((q,i)=>
-        `<label class="fl">${esc(q)}</label><input type="text" id="ans-${i}" placeholder="Your answer" autocomplete="off">`).join("");
-      $("clarifyCard").classList.remove("hidden"); markStep(1);
-      $("scoutStatus").textContent = "Paused — answers needed to continue.";
-      $("clarifyCard").scrollIntoView({behavior:"smooth", block:"center"});
-      saveRecent({thread_id:currentThread, title:role+" · "+location, status:"paused", when:new Date().toLocaleDateString()});
+      if(handlePaused(data)){
+        saveRecent({thread_id:currentThread, title:role+" · "+location, status:"paused", when:new Date().toLocaleDateString()});
+      }
     } else {
       markStep(6); $("scoutStatus").textContent = "Done — brief ready.";
       showBrief(data.state, data.thread_id);
@@ -408,24 +419,64 @@ async function startRun(){
   }catch(e){ $("scoutError").innerHTML = `<div class="errbox">${esc(e.message)}</div>`; $("scoutStatus").textContent = "Something went wrong."; markStep(-1); }
   finally{ $("runBtn").disabled = false; $("runBtn").textContent = "Run Scout"; }
 }
-async function resumeRun(){
-  $("resumeError").innerHTML = ""; $("resumeBtn").disabled = true; markStep(2);
-  $("scoutStatus").textContent = "Resuming — planning and fetching…";
-  const answers = {};
-  currentQuestions.forEach((q,i)=>{ answers[q] = ($("ans-"+i)?.value||"").trim(); });
+/* Route a paused response to the right card: clarifying questions OR plan approval. */
+function handlePaused(data){
+  const intr = data.interrupt || {};
+  if(intr.type === "plan_approval"){
+    const p = intr.plan || {};
+    $("planSummary").innerHTML =
+      `<div class="lrow"><span class="muted">Role</span><b>${esc(p.role_canonical||"—")}</b></div>
+       <div class="lrow"><span class="muted">Country</span><b>${esc(p.country_code||"—")}</b></div>
+       <div class="lrow"><span class="muted">Target postings</span><b>${esc(p.target_postings||"—")}</b></div>`;
+    $("planTitles").value = (p.title_variants||[]).join(", ");
+    $("planLocation").value = p.location_query || "";
+    $("planDays").value = p.max_days_old ?? 30;
+    $("planCard").classList.remove("hidden"); $("clarifyCard").classList.add("hidden");
+    markStep(2);
+    $("scoutStatus").textContent = "Paused — please approve the search plan.";
+    $("planCard").scrollIntoView({behavior:"smooth", block:"center"});
+    return true;
+  }
+  currentQuestions = intr.questions || [];
+  $("clarifyQuestions").innerHTML = currentQuestions.map((q,i)=>
+    `<label class="fl">${esc(q)}</label><input type="text" id="ans-${i}" placeholder="Your answer" autocomplete="off">`).join("");
+  $("clarifyCard").classList.remove("hidden"); $("planCard").classList.add("hidden"); markStep(1);
+  $("scoutStatus").textContent = "Paused — answers needed to continue.";
+  $("clarifyCard").scrollIntoView({behavior:"smooth", block:"center"});
+  return true;
+}
+async function resumeWith(payload, errBox, btn){
+  $(errBox).innerHTML = ""; if(btn) $(btn).disabled = true;
+  $("scoutStatus").textContent = "Resuming…";
   try{
-    const res = await apiFetch(`/api/runs/${currentThread}/resume`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers})});
+    const res = await apiFetch(`/api/runs/${currentThread}/resume`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers: payload})});
     const data = await res.json();
     if(!res.ok) throw new Error(data.detail || "Resume failed");
-    if(data.status === "paused"){ $("resumeError").innerHTML = '<div class="alert">Still paused — please answer every question.</div>'; markStep(1); }
+    if(data.status === "paused"){ handlePaused(data); }
     else{
       markStep(6); $("scoutStatus").textContent = "Done — brief ready.";
       showBrief(data.state, data.thread_id);
       saveRecent({thread_id:currentThread, title:"Resumed run", status:"completed", when:new Date().toLocaleDateString()});
       go("brief");
     }
-  }catch(e){ $("resumeError").innerHTML = `<div class="errbox">${esc(e.message)}</div>`; }
-  finally{ $("resumeBtn").disabled = false; }
+  }catch(e){ $(errBox).innerHTML = `<div class="errbox">${esc(e.message)}</div>`; }
+  finally{ if(btn) $(btn).disabled = false; }
+}
+function resumeRun(){
+  markStep(2); $("scoutStatus").textContent = "Resuming — planning and fetching…";
+  const answers = {};
+  currentQuestions.forEach((q,i)=>{ answers[q] = ($("ans-"+i)?.value||"").trim(); });
+  resumeWith(answers, "resumeError", "resumeBtn");
+}
+function resumePlan(useEdits){
+  markStep(2);
+  if(!useEdits){ resumeWith({approve:true}, "planError", "approvePlanBtn"); return; }
+  const edits = {
+    title_variants: $("planTitles").value.trim(),
+    location_query: $("planLocation").value.trim(),
+    max_days_old: parseInt($("planDays").value || "30", 10),
+  };
+  resumeWith({approve:false, edits}, "planError", "approvePlanBtn");
 }
 /* Professional audit rendering: clean exception names, collapse repeats,
    split "Label: detail" into a timeline row. Full raw notes stay in JSON/MD. */

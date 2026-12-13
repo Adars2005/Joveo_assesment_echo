@@ -14,12 +14,12 @@ traceable to counted job postings.
    `interrupt()` with 1–3 targeted questions and pauses. Resume with
    `Command(resume=...)` on the same `thread_id` (`MemorySaver` checkpointer).
    Clear requests skip the pause entirely.
-3. **Plan** — LLM `SearchPlan` (title variants, location query, country, date window).
+3. **Plan (+ approval pause)** — LLM `SearchPlan` (title variants, location query, country, date window). A second HITL pause (`plan_approval`) lets the user approve/edit the plan before fetching when it was fallback-generated (`PLAN_APPROVAL_MODE=auto`, default) or always (`always`); `off` disables it.
+   Preferences (currency/work mode/country) are remembered across runs via LangGraph **Store** and re-applied when unspecified.
 4. **Fetch** — model-bound LangChain `@tool` `search_jobs` calls SerpApi Google Jobs (primary, `next_page_token` pagination), falling back to the Adzuna API automatically;
    postings are normalized and deduped. If results are thin (<15), a
    **broaden** node widens the search — max 2 attempts — then proceeds anyway.
-5. **Analyze** — postings are batched (60/batch; >200 handled by chunking, first
-   5 batches LLM-analyzed, deterministic stats cover all). Python computes the
+5. **Analyze** — postings are batched (60/batch) and analyzed **in parallel via LangGraph `Send`** (fan-out dispatch → per-batch LLM branches → merge barrier; first 5 batches LLM-analyzed, deterministic stats always cover all postings, so >200 is safe). Python computes the
    ground truth: counts, unique employers, recency, salary median/P25–P75,
    disclosure rate, skill frequency (once per posting, canonicalized aliases).
 6. **Brief** — Pydantic-validated `MarketBrief` (LLM, with deterministic
@@ -29,11 +29,11 @@ traceable to counted job postings.
    (Favourable / Competitive / Hard to fill) with a metric-grounded reason.
 
 ```text
-START → intake → clarify_router ──clear──► plan → fetch ──enough──► analyze → brief → END
+START → intake → clarify_router ──clear──► plan → plan_approval ─► fetch ──enough──► analyze_dispatch ─Send fan-out─► analyze_batch ×N ─► analyze_merge → write_brief → END
                       │                                      ▲          │
                       └──ambiguous──► clarify (interrupt)    │          │
                                           │                  broaden ◄┘ (max 2, if <15 postings)
-                                          └─ Command(resume) ┘
+                                          └─ Command(resume) ┘        (plan_approval may also interrupt: approve/edit)
 ```
 
 ## Quick start (setup)
@@ -127,7 +127,7 @@ samples/  tests/  plan.md  WRITEUP.md  DEMO.md
 
 ## Known limitations
 
-- MemorySaver only: server restart loses paused runs (upgrade path: SQLite checkpointer).
+- Checkpointer defaults to in-memory `MemorySaver` (server restart loses paused runs). Set `CHECKPOINTER=sqlite` + `CHECKPOINT_DB_PATH` for durable local threads. On Vercel serverless, a cold start between pause and resume can still lose the thread (per-instance storage) — clear runs and exports are unaffected.
 - Skill extraction from descriptions uses a keyword taxonomy + alias map; the LLM
   batch analysis supplements it when a model is configured.
 - Salary is normalized to annual (hourly×2080, daily×260, monthly×12, weekly×52); currency conversion is not performed.

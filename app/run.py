@@ -15,10 +15,15 @@ console = Console()
 
 def _print_result(result: dict) -> None:
     console.print(Panel(f"thread_id: {result.get('thread_id')}\nstatus: {result.get('status')}", title="Run"))
-    if result.get("interrupt"):
-        console.print("[bold yellow]Paused — clarification needed:[/]")
-        for i, q in enumerate(result["interrupt"].get("questions", []), 1):
-            console.print(f"  {i}. {q}")
+    intr = result.get("interrupt") or {}
+    if intr:
+        if intr.get("type") == "plan_approval":
+            console.print("[bold yellow]Paused — approve/edit the search plan:[/]")
+            console.print(f"  plan: {intr.get('plan')}")
+        else:
+            console.print("[bold yellow]Paused — clarification needed:[/]")
+            for i, q in enumerate(intr.get("questions", []), 1):
+                console.print(f"  {i}. {q}")
     if result.get("artifact_dir"):
         console.print(f"[green]Artifacts saved to:[/] {result['artifact_dir']}")
     state = result.get("state") or {}
@@ -31,12 +36,21 @@ def run(request: str = typer.Option(..., "--request", "-r", help="Free-form hiri
     """Start a run; if it pauses for clarification, prompt and resume in-process."""
     result = start_run(request)
     _print_result(result)
-    if result["status"] == "paused":
-        questions = (result.get("interrupt") or {}).get("questions", [])
-        answers: dict[str, str] = {}
-        for q in questions:
-            answers[q] = typer.prompt(q)
-        result = resume_run(result["thread_id"], answers)
+    # Handle both pause types in a loop: clarify questions, then plan approval.
+    for _ in range(4):
+        if result["status"] != "paused":
+            break
+        intr = result.get("interrupt") or {}
+        if intr.get("type") == "plan_approval":
+            approve = typer.confirm("Approve this search plan?", default=True)
+            if approve:
+                payload: dict = {"approve": True}
+            else:
+                raw_edits = typer.prompt("Edits as JSON (blank to approve as-is)", default="")
+                payload = {"approve": False, "edits": json.loads(raw_edits) if raw_edits.strip() else {}}
+        else:
+            payload = {q: typer.prompt(q) for q in intr.get("questions", [])}
+        result = resume_run(result["thread_id"], payload)
         _print_result(result)
 
 
