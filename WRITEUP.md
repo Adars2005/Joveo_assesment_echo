@@ -1,6 +1,6 @@
 # Talent Market Scout Agent — Write-up
 
-*Adarsh · Live demo: https://where-is-capital.vercel.app · Code: https://github.com/Adars2005/WhereIsCapital*
+*Adarsh · Live demo: https://where-is-capital.vercel.app · Code: https://github.com/Adars2005/Joveo_assesment_echo*
 
 ## What I built
 
