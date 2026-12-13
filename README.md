@@ -5,7 +5,7 @@ A human-in-the-loop LangGraph agent that turns a free-form hiring request
 brief — demand, pay, top skills, and one hiring outlook — with every number
 traceable to counted job postings.
 
-**Live demo:** https://where-is-capital.vercel.app · **Repo:** https://github.com/Adars2005/WhereIsCapital
+**Live demo:** https://where-is-capital.vercel.app · **Repo:** https://github.com/Adars2005/Joveo_assesment_echo
 
 ## What it does
 
