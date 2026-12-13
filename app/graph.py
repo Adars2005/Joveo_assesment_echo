@@ -30,7 +30,7 @@ def build_graph():
     builder.add_node("fetch", fetch_node)
     builder.add_node("broaden", broaden_node)
     builder.add_node("analyze", analyze_node)
-    builder.add_node("brief", brief_node)
+    builder.add_node("write_brief", brief_node)  # not "brief": collides with AgentState.brief key in newer LangGraph
 
     builder.add_edge(START, "intake")
     builder.add_edge("intake", "clarify_router")
@@ -50,8 +50,8 @@ def build_graph():
         {"broaden": "broaden", "analyze": "analyze"},
     )
     builder.add_edge("broaden", "fetch")
-    builder.add_edge("analyze", "brief")
-    builder.add_edge("brief", END)
+    builder.add_edge("analyze", "write_brief")
+    builder.add_edge("write_brief", END)
 
     memory = MemorySaver()
     return builder.compile(checkpointer=memory)
