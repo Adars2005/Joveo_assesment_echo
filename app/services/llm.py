@@ -51,19 +51,30 @@ def structured_llm(schema, model_name: str | None = None, temperature: float = 0
     return model.with_structured_output(schema)
 
 
+def fallback_models() -> list[str]:
+    """Extra OpenRouter models from OPENROUTER_FALLBACK_MODELS (comma-separated)."""
+    raw = os.getenv("OPENROUTER_FALLBACK_MODELS", "")
+    return [m.strip() for m in raw.split(",") if m.strip()]
+
+
 def invoke_structured(schema, messages, model_name: str | None = None, temperature: float = 0, retries: int = 2):
     import time
 
+    # Try the primary model (with retries+backoff), then each configured
+    # fallback model — the assessment's "retries or a fallback model" item.
+    primary = model_name or os.getenv("OPENROUTER_MODEL") or os.getenv("MODEL_NAME") or DEFAULT_MODEL
+    candidates = [primary] + [m for m in fallback_models() if m != primary]
     last_err = None
-    llm = structured_llm(schema, model_name=model_name, temperature=temperature)
-    for attempt in range(retries + 1):
-        try:
-            return llm.invoke(messages)
-        except Exception as e:  # noqa: BLE001
-            last_err = e
-            if attempt >= retries:
-                break
-            # Backoff helps with free-tier rate limits (429) instead of
-            # hammering retries instantly (validated: Auckland run).
-            time.sleep(1.5 * (attempt + 1))
+    for model in candidates:
+        llm = structured_llm(schema, model_name=model, temperature=temperature)
+        for attempt in range(retries + 1):
+            try:
+                return llm.invoke(messages)
+            except Exception as e:  # noqa: BLE001
+                last_err = e
+                if attempt >= retries:
+                    break
+                # Backoff helps with free-tier rate limits (429) instead of
+                # hammering retries instantly (validated: Auckland run).
+                time.sleep(1.5 * (attempt + 1))
     raise last_err

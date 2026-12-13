@@ -5,6 +5,8 @@ A human-in-the-loop LangGraph agent that turns a free-form hiring request
 brief — demand, pay, top skills, and one hiring outlook — with every number
 traceable to counted job postings.
 
+**Live demo:** https://where-is-capital.vercel.app · **Repo:** https://github.com/Adars2005/WhereIsCapital
+
 ## What it does
 
 1. **Intake** — parses role/location (LLM structured output, deterministic fallback).
@@ -34,7 +36,7 @@ START → intake → clarify_router ──clear──► plan → fetch ──en
                                           └─ Command(resume) ┘
 ```
 
-## Quick start
+## Quick start (setup)
 
 ```bash
 pip install -r requirements.txt

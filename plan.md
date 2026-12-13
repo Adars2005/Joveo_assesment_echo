@@ -1,5 +1,7 @@
 # Talent Market Scout Agent — Project Plan
 
+> **Status update (built implementation):** provider choices evolved during the build — LLM is now **OpenRouter only** (`OPENROUTER_MODEL` + optional `OPENROUTER_FALLBACK_MODELS`), and the primary jobs API is **SerpApi Google Jobs** with dual-key rotation (`SERPAPI_API_KEY` primary, `SERPAPI_API_KEY2` fallback) and Adzuna as further fallback. The README is the authoritative current description; the plan below is kept as the original design record.
+
 ## 1. What Is the Problem?
 
 Joveo’s customer success managers (CSMs) answer the same client questions at the start of every hiring campaign:
