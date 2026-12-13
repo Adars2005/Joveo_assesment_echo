@@ -1,0 +1,62 @@
+{
+  "role": "Software Engineer",
+  "location": "Austin",
+  "summary": "Based on 46 relevant postings for Software Engineer in Austin, the market shows active hiring activity. Salary disclosure is 41.3% (18 postings with pay data), and top demanded skills include Communication, Java, AWS, Python.",
+  "insights": [
+    {
+      "text": "Demand: 46 relevant postings were found, with 0 posted in the last 30 days across 25 employers.",
+      "confidence": "Medium",
+      "evidence_count": 46,
+      "evidence_basis": "Counted from deduped fetched postings (46 relevant; see run notes for source)."
+    },
+    {
+      "text": "Compensation: median pay is $171,088 (P25 $142,625 - P75 $175,000) based on disclosed salaries.",
+      "confidence": "Medium",
+      "evidence_count": 18,
+      "evidence_basis": "18 postings with salary out of 46 (disclosure 41.3%)."
+    },
+    {
+      "text": "Skills: the most requested skills are Communication, Java, AWS, Python, CI/CD, REST.",
+      "confidence": "Medium",
+      "evidence_count": 46,
+      "evidence_basis": "Skills extracted/counted once per posting across 46 postings."
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Software Engineer",
+    "salary_band": "$142,625 - $175,000 annual (median $171,088)",
+    "top_skills_to_lead": [
+      "Communication",
+      "Java",
+      "AWS",
+      "Python",
+      "CI/CD",
+      "REST"
+    ],
+    "notes": "Use the top skills in the first 5 bullets of the JD and align pay to the P25-P75 band when possible."
+  },
+  "hiring_outlook": {
+    "label": "Favourable",
+    "reason": "46 postings indicate available demand with a manageable level of competition."
+  },
+  "run_notes": [
+    "Request intake: role='Engineer', location='Texas'.",
+    "Clarity check: ambiguous (Fallback clarity check used (OpenAIRateLimitError).).",
+    "Clarifying questions asked: ['Which specific role/function do you mean (e.g., software engineer, civil engineer, data analyst)?', 'Which city or metro area in Texas should we focus on (or should we use the whole region)?']",
+    "User answers received: {'Which specific role/function do you mean (e.g., software engineer, civil engineer, data analyst)?': 'Software Engineer', 'Which city or metro area in Texas should we focus on (or should we use the whole region)?': 'Austin'}",
+    "Search plan: titles=['Software Engineer', 'software engineer', 'Software Developer'], location='Austin', country=us, max_days_old=30.",
+    "Tool-calling loop failed (OpenAIRateLimitError); falling back to deterministic fetch.",
+    "Deterministic fallback fetch added 49 raw postings.",
+    "Total raw postings this run: 49; unique after dedupe: 49.",
+    "Relevance filter (title must evidence 'Software Engineer'): kept 46 of 49 deduped postings; dropped examples: ['Java Developer(GCP)', 'Linux Kernel SW Engineer', 'Remote Python Developer'].",
+    "Computed deterministic stats: 46 unique postings, 18 salary observations, 25 employers.",
+    "Analyzing 46 postings in 1 batch(es).",
+    "Batch 0 LLM analysis failed (OpenAIRateLimitError); deterministic stats still used.",
+    "LLM brief generation failed (OpenAIRateLimitError); used deterministic fallback brief.",
+    "Role/location analyzed: Software Engineer / Austin (us).",
+    "Postings analyzed: 46 unique relevant postings (from 49 fetched).",
+    "Salary disclosure: 18 postings with salary (41.3%).",
+    "Clarification Q&A used: {\"Which specific role/function do you mean (e.g., software engineer, civil engineer, data analyst)?\": \"Software Engineer\", \"Which city or metro area in Texas should we focus on (or should we use the whole region)?\": \"Austin\"}",
+    "Fetch issues (handled): Tool-calling loop failed: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+  ]
+}

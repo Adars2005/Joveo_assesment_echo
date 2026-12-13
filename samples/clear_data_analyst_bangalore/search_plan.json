@@ -1,0 +1,17 @@
+{
+  "role_canonical": "Data Analyst",
+  "title_variants": [
+    "Data Analyst",
+    "data analyst"
+  ],
+  "location_query": "Bangalore",
+  "country_code": "in",
+  "max_days_old": 30,
+  "target_postings": 80,
+  "seniority": null,
+  "work_mode": null,
+  "currency": null,
+  "notes": [
+    "Fallback plan used (LLM unavailable)."
+  ]
+}

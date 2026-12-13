@@ -1,0 +1,102 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F3 3 0 R /F4 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 4354 >>
+stream
+BT /F4 15 Tf 1 0 0 1 48 779 Tm (Talent Market Brief: ml engineer - bangalore \(intern) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 764 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 747 Tm (Summary) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 732 Tm (Based on 0 relevant postings for ml engineer in bangalore \(intern, the market shows limited) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 717 Tm (hiring activity. Salary disclosure is 0.0% \(0 postings with pay data\), and top demanded) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 702 Tm (skills include insufficient skill evidence.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 687 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 670 Tm (Market snapshot) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 655 Tm (Postings analyzed: 0 . Employers: 0 . Recent \(30d\): 0 . Salary disclosed: 0%) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 640 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 623 Tm (Key insights) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 608 Tm (1. [Low | evidence: 0] Demand: 0 relevant postings were found, with 0 posted in the last 30) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 593 Tm (days across 0 employers.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 578 Tm (   Evidence: Counted from deduped fetched postings \(0 relevant; see run notes for source\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 563 Tm (2. [Low | evidence: 0] Compensation: insufficient disclosed salary data to compute a) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 548 Tm (reliable range.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 533 Tm (   Evidence: 0 postings with salary out of 0 \(disclosure 0.0%\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 518 Tm (3. [Low | evidence: 0] Skills: the most requested skills are not detectable from the) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 503 Tm (available postings.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 488 Tm (   Evidence: Skills extracted/counted once per posting across 0 postings.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 473 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 456 Tm (Recommendations) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 441 Tm (Suggested title: ml engineer) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 426 Tm (Salary band: Insufficient disclosed salary data to recommend a reliable band) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 411 Tm (Use the top skills in the first 5 bullets of the JD and align pay to the P25-P75 band when) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 396 Tm (possible.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 381 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 364 Tm (Hiring outlook) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 349 Tm (Hard to fill - No relevant postings were found; market evidence is insufficient and the) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 334 Tm (role/location may be too niche or mismatched.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 319 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 302 Tm (Run notes) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 287 Tm (- Request intake: role='ml engineer', location='bangalore \(intern'.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 272 Tm (- Clarity check: clear \(Fallback clarity check used \(OpenAIRateLimitError\).\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 257 Tm (- Search plan: titles=['ml engineer'], location='bangalore \(intern', country=in,) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 242 Tm (max_days_old=30.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 227 Tm (- Tool-calling loop failed \(OpenAIRateLimitError\); falling back to deterministic fetch.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 212 Tm (- Total raw postings this run: 0; unique after dedupe: 0.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 197 Tm (- Only 0 postings found; broadening search \(attempt 1/2\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 182 Tm (- Tool-calling skipped \(LLM unavailable earlier this run\); using deterministic fetch only.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 167 Tm (- Total raw postings this run: 0; unique after dedupe: 0.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 152 Tm (- Only 0 postings found; broadening search \(attempt 2/2\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 137 Tm (- Tool-calling skipped \(LLM unavailable earlier this run\); using deterministic fetch only.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 122 Tm (- Total raw postings this run: 0; unique after dedupe: 0.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 107 Tm (- Computed deterministic stats: 0 unique postings, 0 salary observations, 0 employers.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 92 Tm (- No postings to analyze; stats are empty and the brief will be Low confidence.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 77 Tm (- LLM brief generation failed \(OpenAIRateLimitError\); used deterministic fallback brief.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 62 Tm (- Role/location analyzed: ml engineer / bangalore \(intern \(in\).) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F3 3 0 R /F4 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 886 >>
+stream
+BT /F3 10 Tf 1 0 0 1 48 784 Tm (- Postings analyzed: 0 unique relevant postings \(from 0 fetched\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 769 Tm (- Salary disclosure: 0 postings with salary \(0.0%\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 754 Tm (- No clarification needed; request was clear.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 739 Tm (- Search broadened: attempt 1: titles=['ml engineer', 'Junior ml engineer', 'Senior ml) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 724 Tm (engineer'], location=bangalore \(intern, max_days_old=60 | attempt 2: titles=['ml engineer',) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 709 Tm ('Junior ml engineer', 'Senior ml engineer'], location=bangalore \(intern, max_days_old=90) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 694 Tm (- Reached max broaden attempts \(2\) with limited results; brief is based on available) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 679 Tm (evidence.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 664 Tm () Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000004808 00000 n 
+0000004944 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5881
+%%EOF

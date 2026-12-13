@@ -1,0 +1,131 @@
+{
+  "total_fetched": 49,
+  "total_unique": 46,
+  "relevant_postings": 46,
+  "recent_postings_30d": 0,
+  "unique_employers": 25,
+  "top_employers": [
+    {
+      "skill": "General Motors",
+      "count": 5
+    },
+    {
+      "skill": "Turing",
+      "count": 3
+    },
+    {
+      "skill": "Fathom Management LLC",
+      "count": 3
+    },
+    {
+      "skill": "Procore",
+      "count": 3
+    },
+    {
+      "skill": "Charles Schwab",
+      "count": 3
+    },
+    {
+      "skill": "PayPal",
+      "count": 3
+    },
+    {
+      "skill": "CLEAR - Corporate",
+      "count": 2
+    },
+    {
+      "skill": "paypal",
+      "count": 2
+    },
+    {
+      "skill": "Realtor.com",
+      "count": 2
+    },
+    {
+      "skill": "eBay",
+      "count": 2
+    }
+  ],
+  "top_skills": [
+    {
+      "skill": "Communication",
+      "count": 32
+    },
+    {
+      "skill": "Java",
+      "count": 21
+    },
+    {
+      "skill": "AWS",
+      "count": 17
+    },
+    {
+      "skill": "Python",
+      "count": 16
+    },
+    {
+      "skill": "CI/CD",
+      "count": 12
+    },
+    {
+      "skill": "REST",
+      "count": 11
+    },
+    {
+      "skill": "Kubernetes",
+      "count": 11
+    },
+    {
+      "skill": "API",
+      "count": 10
+    },
+    {
+      "skill": "TypeScript",
+      "count": 10
+    },
+    {
+      "skill": "Azure",
+      "count": 9
+    },
+    {
+      "skill": "Data Modeling",
+      "count": 9
+    },
+    {
+      "skill": "React",
+      "count": 9
+    },
+    {
+      "skill": "C++",
+      "count": 8
+    },
+    {
+      "skill": "SQL",
+      "count": 8
+    },
+    {
+      "skill": "Agile",
+      "count": 6
+    }
+  ],
+  "salary_count": 18,
+  "salary_disclosure_rate": 0.413,
+  "salary_currency": "USD",
+  "salary_min": 115000.0,
+  "salary_max": 207425.0,
+  "salary_median": 171087.5,
+  "salary_p25": 142625.0,
+  "salary_p75": 175000.0,
+  "sample_titles": [
+    "Remote Software Engineer ($300/hr)",
+    "Senior Software Engineer (.NET C# and SQL)",
+    "Staff Software Engineer",
+    "Software Development Engineer II",
+    "Senior Software Engineer, AI Solutions Engineering - Enterprise Architecture",
+    "Staff Software Engineer — Reliability & Resilience",
+    "Embedded Software Engineer (Robotics)",
+    "Senior Software Engineer, iOS",
+    "Senior Backend Software Engineer - Commercial Software",
+    "Senior Staff Software Engineer, Backend"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "Based on 37 relevant postings for Data Analyst in Bangalore, the market shows active hiring activity. Salary disclosure is 13.5% (5 postings with pay data), and top demanded skills include SQL, Communication, Power BI, Python.",
+  "insights": [
+    {
+      "text": "Demand: 37 relevant postings were found, with 0 posted in the last 30 days across 26 employers.",
+      "confidence": "Medium",
+      "evidence_count": 37,
+      "evidence_basis": "Counted from deduped fetched postings (37 relevant; see run notes for source)."
+    },
+    {
+      "text": "Compensation: median pay is ₹800,000 (P25 ₹504,000 - P75 ₹800,000) based on disclosed salaries.",
+      "confidence": "Low",
+      "evidence_count": 5,
+      "evidence_basis": "5 postings with salary out of 37 (disclosure 13.5%)."
+    },
+    {
+      "text": "Skills: the most requested skills are SQL, Communication, Power BI, Python, Excel, Tableau.",
+      "confidence": "Medium",
+      "evidence_count": 37,
+      "evidence_basis": "Skills extracted/counted once per posting across 37 postings."
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Data Analyst",
+    "salary_band": "₹504,000 - ₹800,000 annual (median ₹800,000)",
+    "top_skills_to_lead": [
+      "SQL",
+      "Communication",
+      "Power BI",
+      "Python",
+      "Excel",
+      "Tableau"
+    ],
+    "notes": "Use the top skills in the first 5 bullets of the JD and align pay to the P25-P75 band when possible."
+  },
+  "hiring_outlook": {
+    "label": "Favourable",
+    "reason": "37 postings indicate available demand with a manageable level of competition."
+  },
+  "run_notes": [
+    "Request intake: role='Data Analyst', location='Bangalore'.",
+    "Clarity check: clear (Fallback clarity check used (OpenAIRateLimitError).).",
+    "Search plan: titles=['Data Analyst', 'data analyst'], location='Bangalore', country=in, max_days_old=30.",
+    "Tool-calling loop failed (OpenAIRateLimitError); falling back to deterministic fetch.",
+    "Deterministic fallback fetch added 39 raw postings.",
+    "Total raw postings this run: 39; unique after dedupe: 39.",
+    "Relevance filter (title must evidence 'Data Analyst'): kept 37 of 39 deduped postings; dropped examples: ['Analytics and Modeling Senior Analyst', 'Junior Power BI Developer/Analyst'].",
+    "Computed deterministic stats: 37 unique postings, 5 salary observations, 26 employers.",
+    "Analyzing 37 postings in 1 batch(es).",
+    "Batch 0 LLM analysis failed (OpenAIRateLimitError); deterministic stats still used.",
+    "LLM brief generation failed (OpenAIRateLimitError); used deterministic fallback brief.",
+    "Role/location analyzed: Data Analyst / Bangalore (in).",
+    "Postings analyzed: 37 unique relevant postings (from 39 fetched).",
+    "Salary disclosure: 5 postings with salary (13.5%).",
+    "No clarification needed; request was clear.",
+    "Fetch issues (handled): Tool-calling loop failed: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+  ]
+}

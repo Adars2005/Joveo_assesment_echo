@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9E7FB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%236C4CF1'/%3E%3C/svg%3E">
+<title>Talent Market Scout</title>
+<style>
+  /* Mock-extracted design (Nova + MindFlow phone screens), compact scale:
+     lavender page · violet primary · white screens, 24-30px radius ·
+     pill buttons/inputs · lavender chips · segmented tabs · bottom nav.
+     App column is phone-width (440px) on laptop, full-bleed on mobile. */
+  :root{
+    --lav:#E9E7FB; --violet:#6C4CF1; --violet2:#7B61FF; --violet-dark:#4B2FE0;
+    --ink:#17142B; --muted:#716D8A; --tint:#F7F6FE; --chip:#ECE9FF; --input:#F3F3F7;
+    --line:#EFEDF8; --shadow:0 10px 30px rgba(90,60,200,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;
+    background:radial-gradient(520px 360px at 12% 0%,#DCD6FF 0%,transparent 60%),radial-gradient(520px 360px at 88% 100%,#DCD6FF 0%,transparent 60%),var(--lav);
+    color:var(--ink);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .app{max-width:440px;margin:0 auto;padding:22px 14px 96px}
+  .view{display:none}.view.active{display:block;animation:fade .22s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .screen{background:#fff;border-radius:30px;box-shadow:var(--shadow);padding:22px 20px 26px}
+  h1{font-size:25px;line-height:1.15;margin:6px 0 4px;letter-spacing:-.4px}
+  h2{font-size:17px;margin:20px 0 8px}
+  p{margin:6px 0}
+  .muted{color:var(--muted)} .small{font-size:12px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px}
+  .brandmark{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--violet2),var(--violet-dark));display:grid;place-items:center;color:#fff;flex:none}
+  .statusdot{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
+  .statusdot i{width:8px;height:8px;border-radius:50%;background:#C9C4DC;display:inline-block}
+  .statusdot.live i{background:#1DB954}
+  .card{background:var(--tint);border-radius:20px;padding:16px 18px;margin:12px 0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:999px;
+    padding:13px 22px;font-size:15px;font-weight:600;text-decoration:none;font-family:inherit}
+  .btn-primary{background:linear-gradient(135deg,var(--violet2),var(--violet-dark));color:#fff;width:100%}
+  .btn-primary:hover{filter:brightness(1.06)} .btn-primary:disabled{opacity:.55;cursor:wait}
+  .btn-outline{background:#fff;color:var(--violet-dark);border:1.5px solid var(--violet)}
+  .btn-white{background:#fff;color:var(--violet-dark);min-width:210px}
+  .btn-sm{padding:10px 18px;font-size:13.5px;width:auto}
+  input[type=text]{width:100%;border:0;background:var(--input);border-radius:999px;padding:12px 17px;font-size:14.5px;outline:none;color:var(--ink);font-family:inherit}
+  input[type=text]:focus{box-shadow:0 0 0 2px var(--violet)}
+  label.fl{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:13px 4px 5px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chip{background:var(--chip);color:var(--violet-dark);border:0;border-radius:999px;padding:8px 14px;margin:0 6px 8px 0;cursor:pointer;font-size:13px;font-family:inherit}
+  .chip:hover{background:#DDD3FF}
+  /* splash — Nova screen 1 */
+  .splash{background:linear-gradient(165deg,#7B61FF 0%,#5A3DF0 48%,#3D26B8 100%);color:#fff;border-radius:30px;
+    box-shadow:var(--shadow);padding:58px 24px 34px;text-align:center;position:relative;overflow:hidden}
+  .splash:before,.splash:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+  .splash:before{width:300px;height:300px;top:-140px;left:-80px}
+  .splash:after{width:260px;height:260px;bottom:-120px;right:-60px}
+  .splash h1{color:#fff;font-size:32px;margin-top:14px}
+  .splash .sub{color:#D9D2FF;font-size:14.5px}
+  .splash .tag{color:#EDE9FF;font-size:13px;margin:8px auto 0;max-width:290px}
+  .splashlinks{margin-top:16px;font-size:13px}
+  .splashlinks a{color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  /* hero — MindFlow Focus Session card */
+  .hero{background:linear-gradient(135deg,var(--violet2),var(--violet-dark));color:#fff;border-radius:22px;
+    padding:18px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin:14px 0}
+  .hero b{font-size:17px} .hero span{color:#D9D2FF;font-size:12.5px;display:block}
+  .hero .play{width:46px;height:46px;background:#fff;border-radius:50%;display:grid;place-items:center;flex:none}
+  /* segmented — MindFlow Week/Month/Year */
+  .segmented{display:flex;background:#EEEAFB;border-radius:999px;padding:4px;gap:3px;margin:14px 0}
+  .segmented button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 6px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit}
+  .segmented button.active{background:#fff;color:var(--violet-dark);box-shadow:0 2px 8px rgba(90,60,200,.18)}
+  /* stats strip — Nova home purple card */
+  .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:linear-gradient(135deg,var(--violet2),var(--violet-dark));
+    color:#fff;border-radius:20px;padding:16px 10px;text-align:center}
+  .stats3 b{font-size:21px;display:block;line-height:1.1}
+  .stats3 span{font-size:11px;color:#D9D2FF}
+  /* bars — MindFlow stats chart */
+  .bars{display:flex;align-items:flex-end;gap:8px;height:118px;margin-top:14px}
+  .barwrap{flex:1;text-align:center;min-width:0}
+  .bar{background:var(--violet);border-radius:7px 7px 3px 3px;min-height:6px;width:100%}
+  .barwrap label{font-size:10.5px;color:var(--muted);display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .lrow:last-child{border-bottom:0}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+  .tile b{font-size:18px;display:block;line-height:1.15}
+  .tile span{font-size:10.5px;color:var(--muted)}
+  details.audit{margin-top:18px;background:var(--tint);border-radius:20px;padding:14px 18px}
+  details.audit summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none}
+  details.audit summary::-webkit-details-marker{display:none}
+  details.audit summary:after{content:"▾";float:right;color:var(--muted)}
+  details.audit[open] summary:after{content:"▴"}
+  .timeline{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+  .titem{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+  .titem:last-child{border-bottom:0}
+  .tdot{width:9px;height:9px;border-radius:50%;background:var(--violet);flex:none;margin-top:5px}
+  .titem.warn .tdot{background:var(--amber,#F5A623)}
+  .titem b{font-weight:700}
+  .titem .tnote{color:var(--muted)}
+  .rangebar{position:relative;height:10px;background:#E4DEFF;border-radius:999px;margin:16px 0 6px}
+  .rangebar>i{position:absolute;top:0;height:100%;background:var(--violet);border-radius:999px}
+  /* rows / checklists — Nova tasks & profile rows */
+  .task{display:flex;align-items:center;gap:11px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+  .task:last-child{border-bottom:0}
+  .check{width:23px;height:23px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;background:var(--violet)}
+  .check.todo{background:#fff;border:2px solid #C9C4DC;color:transparent}
+  .badge{border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .b-high{background:#E3F8EA;color:#12805C}.b-medium{background:#FFF3D6;color:#9A6B00}.b-low{background:#FDE8E9;color:#B42318}
+  .insight{padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .insight:last-child{border-bottom:0}
+  /* stepper (compact status) */
+  .steps{display:flex;gap:2px;margin-top:16px}
+  .step{flex:1;text-align:center;font-size:9.5px;color:var(--muted);line-height:1.25}
+  .step i{display:block;width:20px;height:20px;margin:0 auto 4px;border-radius:50%;border:2px solid #C9C4DC;background:#fff}
+  .step.done{color:var(--violet-dark)} .step.done i{background:var(--violet);border-color:var(--violet)}
+  .step.now{color:var(--violet-dark);font-weight:700} .step.now i{border-color:var(--violet);background:#fff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 9px var(--violet)}
+  /* sample / posting cards — Nova trending rows */
+  .runrow{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:var(--tint);border:0;border-radius:18px;
+    padding:13px 15px;margin:9px 0;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .thumb{width:46px;height:46px;border-radius:14px;flex:none;background:linear-gradient(135deg,var(--violet2),var(--violet-dark));
+    color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+  .chev{margin-left:auto;color:var(--muted);flex:none}
+  .alert{background:#FFF8E6;border:1px solid #F5D67A;border-radius:16px;padding:11px 15px;margin:12px 0;font-size:13px}
+  .errbox{background:#FDECEC;border:1px solid #F3B4B4;border-radius:16px;padding:11px 15px;margin:12px 0;color:#8F1D1D;font-size:13px}
+  .hidden{display:none!important}
+  pre{background:#16122E;color:#E6E2FF;border-radius:16px;padding:14px;overflow:auto;font-size:11.5px;line-height:1.5}
+  a{color:var(--violet-dark)}
+  .exportwrap{position:relative;margin-top:16px;display:flex;align-items:center;gap:10px}
+  .exportmenu{position:absolute;left:0;bottom:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 14px 36px rgba(50,30,140,.18);padding:6px;min-width:190px;z-index:30}
+  .exportmenu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:9px;padding:10px 12px;
+    font-size:13.5px;font-family:inherit;color:var(--ink);cursor:pointer}
+  .exportmenu button:hover{background:var(--tint)}
+  .textbtn{background:none;border:0;color:var(--red);font-size:13px;cursor:pointer;padding:6px 0;font-family:inherit}
+  /* bottom nav — both mocks */
+  .bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(416px,calc(100vw - 24px));
+    background:#fff;border-radius:999px;box-shadow:0 12px 34px rgba(50,30,140,.2);display:flex;padding:6px;z-index:20}
+  .bottomnav button{flex:1;border:0;background:transparent;border-radius:999px;padding:7px 2px 6px;cursor:pointer;
+    color:var(--muted);font-size:11px;font-weight:600;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .bottomnav button.active{color:var(--violet-dark)}
+  .bottomnav svg{width:20px;height:20px}
+  @media (max-width:520px){
+    .app{padding:0 0 84px;max-width:none}
+    .screen,.splash{border-radius:0;min-height:100dvh;box-shadow:none}
+    .bottomnav{width:100%;bottom:0;border-radius:0;box-shadow:0 -4px 20px rgba(50,30,140,.12)}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- WELCOME (Nova splash) -->
+  <section id="view-welcome" class="view active">
+    <div class="splash">
+      <svg width="72" height="46" viewBox="0 0 72 46" aria-hidden="true"><path d="M6 40 L26 12 L40 32 L50 8 L66 40 Z" fill="rgba(255,255,255,.9)" opacity=".95"/></svg>
+      <h1>Talent Scout</h1>
+      <p class="sub">Dream. Plan. Hire — with evidence.</p>
+      <p class="tag">Demand, pay and skills for any role, from real postings.</p>
+      <div style="height:30px"></div>
+      <button class="btn btn-white" onclick="go('scout')">Get Started</button>
+      <div class="splashlinks"><a onclick="go('samples')">View sample briefs</a></div>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <div class="screen">
+      <div class="topbar">
+        <span class="brand"><span class="brandmark"><svg width="17" height="12" viewBox="0 0 72 46"><path d="M6 40 L26 12 L40 32 L50 8 L66 40 Z" fill="#fff"/></svg></span>Talent Scout</span>
+        <span class="statusdot" id="apiStatus"><i></i><span>checking…</span></span>
+      </div>
+      <h1>Market overview</h1>
+      <p class="muted">Evidence-backed hiring, in minutes.</p>
+      <div class="hero" onclick="go('scout')">
+        <div><b>New market brief</b><span>Role + location → brief</span></div>
+        <div class="play"><svg width="15" height="17" viewBox="0 0 15 17"><path d="M1 1.5 L14 8.5 L1 15.5 Z" fill="#4B2FE0"/></svg></div>
+      </div>
+      <h2>Popular searches</h2>
+      <div>
+        <button class="chip" onclick="fillExample('Data Analyst','Bangalore')">Data Analyst · Bangalore</button>
+        <button class="chip" onclick="fillExample('Engineer','Texas')">Engineer · Texas</button>
+        <button class="chip" onclick="fillExample('Software Engineer','Austin')">Software Engineer · Austin</button>
+        <button class="chip" onclick="fillExample('Product Manager','London')">Product Manager · London</button>
+      </div>
+      <h2>Recent runs</h2>
+      <div id="recentRuns"><p class="muted small">No runs yet on this device.</p></div>
+    </div>
+  </section>
+
+  <!-- SCOUT -->
+  <section id="view-scout" class="view">
+    <div class="screen">
+      <h1>New brief</h1>
+      <p class="muted">Role and location is all we need. We’ll ask only if it’s ambiguous.</p>
+      <label class="fl" for="fRole">Role</label><input type="text" id="fRole" placeholder="e.g. Data Analyst" autocomplete="off">
+      <label class="fl" for="fLocation">Location</label><input type="text" id="fLocation" placeholder="e.g. Bangalore" autocomplete="off">
+      <div class="grid2">
+        <div><label class="fl" for="fSeniority">Seniority · optional</label><input type="text" id="fSeniority" placeholder="Senior" autocomplete="off"></div>
+        <div><label class="fl" for="fWorkMode">Work mode · optional</label><input type="text" id="fWorkMode" placeholder="Remote" autocomplete="off"></div>
+      </div>
+      <div style="height:18px"></div>
+      <button class="btn btn-primary" id="runBtn" onclick="startRun()">Run Scout</button>
+      <div class="steps" id="stepper">
+        <div class="step" data-s="0"><i></i>Intake</div>
+        <div class="step" data-s="1"><i></i>Clarify</div>
+        <div class="step" data-s="2"><i></i>Plan</div>
+        <div class="step" data-s="3"><i></i>Fetch</div>
+        <div class="step" data-s="4"><i></i>Analyze</div>
+        <div class="step" data-s="5"><i></i>Brief</div>
+      </div>
+      <p class="muted small" id="scoutStatus" style="text-align:center;margin-top:8px">Ready.</p>
+      <div id="scoutError"></div>
+
+      <div class="card hidden" id="clarifyCard">
+        <b>Paused — one quick check</b>
+        <p class="muted small">Your request is ambiguous, so the agent paused. Answer to resume on the same run.</p>
+        <div id="clarifyQuestions"></div>
+        <div style="height:12px"></div>
+        <button class="btn btn-primary" id="resumeBtn" onclick="resumeRun()">Resume with answers</button>
+        <div id="resumeError"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIEF -->
+  <section id="view-brief" class="view">
+    <div class="screen">
+      <p class="muted small" id="briefSub" style="margin:0">No brief yet — run a scout or open a sample.</p>
+      <h1 id="briefTitle" style="font-size:22px">Your brief</h1>
+      <div class="segmented">
+        <button class="active" data-tab="tab-brief" onclick="switchTab(this)">Brief</button>
+        <button data-tab="tab-evidence" onclick="switchTab(this)">Evidence</button>
+        <button data-tab="tab-postings" onclick="switchTab(this)">Postings</button>
+        <button data-tab="tab-json" onclick="switchTab(this)">JSON</button>
+      </div>
+
+      <div id="tab-brief">
+        <div class="stats3">
+          <div><b id="stPostings">—</b><span>Postings</span></div>
+          <div><b id="stEmployers">—</b><span>Employers</span></div>
+          <div><b id="stDisclosure">—</b><span>Pay disclosed</span></div>
+        </div>
+        <p id="briefSummary" style="margin:14px 2px 0">—</p>
+        <div class="card">
+          <div class="topbar"><b>Hiring outlook</b><span class="badge b-medium" id="outlookBadge">—</span></div>
+          <p class="muted small" id="outlookText" style="margin-top:6px">—</p>
+        </div>
+        <h2>Key insights</h2>
+        <div id="insightsList"><p class="muted small">No brief loaded.</p></div>
+        <h2>Recommendations</h2>
+        <div id="recList"><p class="muted small">—</p></div>
+        <div class="exportwrap">
+          <button class="btn btn-outline btn-sm" id="exportBtn" onclick="toggleExport(event)">Export brief ▾</button>
+          <div class="exportmenu hidden" id="exportMenu">
+            <button onclick="exportBrief('pdf')">PDF (.pdf)</button>
+            <button onclick="exportBrief('md')">Markdown (.md)</button>
+            <button onclick="exportBrief('json')">JSON (.json)</button>
+          </div>
+          <span class="muted small" id="exportMsg"></span>
+        </div>
+      </div>
+
+      <div id="tab-evidence" class="hidden">
+        <div class="alert hidden" id="evEmpty">No postings matched this search, even after broadening twice. Evidence below is empty — try a larger city or a broader role title.</div>
+
+        <div class="card">
+          <div class="topbar"><b>Demand</b><span class="muted small">last 30 days vs all fetched</span></div>
+          <div class="tiles">
+            <div class="tile"><b id="evRecent">—</b><span>Recent (30d)</span></div>
+            <div class="tile"><b id="evEmployers">—</b><span>Employers</span></div>
+            <div class="tile"><b id="evFetched">—</b><span>Fetched (raw)</span></div>
+          </div>
+          <div class="progress" style="margin-top:12px"><i id="evRecentBar" style="width:0%"></i></div>
+          <p class="muted small" id="evDemandText" style="margin:8px 0 0">—</p>
+        </div>
+
+        <div class="card">
+          <div class="topbar"><b>Compensation</b><span style="display:flex;gap:8px;align-items:center"><span class="badge b-low hidden" id="compBadge">Low</span><span class="muted small" id="salaryCurrency"></span></span></div>
+          <div style="font-size:23px;font-weight:800;margin-top:4px" id="salaryMedian">—</div>
+          <p class="muted small" id="salaryRangeText">—</p>
+          <div class="rangebar"><i id="salaryRangeBar" style="left:20%;width:50%"></i></div>
+          <div class="topbar small" style="margin-top:2px"><span class="muted">P25</span><span class="muted">P75 band (annualized)</span></div>
+          <p class="muted small" style="margin:8px 0 0">Median &amp; middle 50% computed in Python from disclosed salaries only.</p>
+        </div>
+
+        <h2>Top skills</h2>
+        <p class="muted small" style="margin-top:-4px">Share of postings requesting each skill (counted once per posting).</p>
+        <div class="bars" id="skillBars"></div>
+        <div id="skillLegend"></div>
+
+        <h2>Top employers</h2>
+        <div id="employerList"><p class="muted small">—</p></div>
+
+        <details class="audit" id="auditBox">
+          <summary>Run audit trail <span class="muted small" id="auditCount"></span></summary>
+          <div id="runNotes" class="timeline"><p class="muted small">—</p></div>
+        </details>
+      </div>
+
+      <div id="tab-postings" class="hidden"><div id="postingsList"><p class="muted small">No postings loaded.</p></div></div>
+      <div id="tab-json" class="hidden"><pre id="briefJson">{}</pre></div>
+    </div>
+  </section>
+
+  <!-- SAMPLES -->
+  <section id="view-samples" class="view">
+    <div class="screen">
+      <h1>Sample runs</h1>
+      <p class="muted">Tap a run to open its brief.</p>
+      <div id="samplesList" style="margin-top:10px"><p class="muted small">Loading…</p></div>
+      <p class="muted small" id="samplesStatus" style="margin-top:14px"></p>
+      <p class="muted small">Confidence — High: ≥50 postings · Medium: 15–49 · Low: &lt;15 (pay also needs ≥20% disclosure).</p>
+      <button class="textbtn" onclick="clearWorkspace()">Clear recent runs on this device</button>
+      <div id="infoBox"></div>
+    </div>
+  </section>
+</div>
+
+<nav class="bottomnav" id="bottomnav">
+  <button data-go="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
+  <button data-go="scout" onclick="go('scout')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Scout</button>
+  <button data-go="brief" onclick="go('brief')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg>Brief</button>
+  <button data-go="samples" onclick="go('samples')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>Samples</button>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+/* Works both served (http://127.0.0.1:8000) and opened as file:// (absolute API base). */
+const API = location.protocol.startsWith("http") ? "" : "http://127.0.0.1:8000";
+const apiFetch = (path, opts) => fetch(API + path, opts).catch(e => { throw new Error("Could not reach the API server. Start it with: py -m uvicorn app.main:app --port 8000 — then reopen this page."); });
+let currentThread = null, currentQuestions = [], window_ = window;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = (v,cur="USD") => v==null ? "—" : ({"USD":"$","INR":"₹","GBP":"£","EUR":"€"}[cur]||cur+" ") + Math.round(v).toLocaleString();
+const initials = t => String(t||"?").split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+
+function go(view){
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active", v.id==="view-"+view));
+  document.querySelectorAll(".bottomnav button").forEach(b=>b.classList.toggle("active", b.dataset.go===view));
+  $("bottomnav").style.display = view==="welcome" ? "none" : "flex";
+  window.scrollTo({top:0});
+  if(view==="samples") loadSamples();
+  if(view==="home"){ renderRecent(); checkApi(); }
+}
+function switchTab(btn){
+  document.querySelectorAll(".segmented button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  ["tab-brief","tab-evidence","tab-postings","tab-json"].forEach(t=>$(t).classList.toggle("hidden", t!==btn.dataset.tab));
+}
+/* stepper: idx = current step (0..5), -1 = idle, 6 = all done */
+function markStep(idx){
+  document.querySelectorAll("#stepper .step").forEach(el=>{
+    const i = +el.dataset.s;
+    el.classList.toggle("done", i < idx);
+    el.classList.toggle("now", i === idx);
+  });
+}
+function fillExample(role, location){
+  $("fRole").value = role; $("fLocation").value = location; go("scout");
+}
+async function checkApi(){
+  try{
+    const h = await (await apiFetch("/api/health")).json();
+    const el = $("apiStatus"); if(el){
+      el.classList.toggle("live", !!h.adzuna_configured);
+      el.querySelector("span").textContent = h.adzuna_configured ? "Live data" : (h.demo_data_enabled ? "Demo mode" : "Offline");
+    }
+    const sl = $("samplesStatus");
+    if(sl) sl.textContent = "API: " + (h.adzuna_configured ? "live Adzuna" : "demo data") + " · LLM: " + (h.llm_configured ? (h.llm_model||"configured") : "deterministic fallback") + ".";
+    window_._health = h;
+  }catch(e){}
+}
+function recent(){ try{ return JSON.parse(localStorage.getItem("ts_recent")||"[]"); }catch(e){ return []; } }
+function saveRecent(item){
+  localStorage.setItem("ts_recent", JSON.stringify([item, ...recent().filter(r=>r.thread_id!==item.thread_id)].slice(0,4)));
+  renderRecent();
+}
+function renderRecent(){
+  const list = recent(), box = $("recentRuns"); if(!box) return;
+  box.innerHTML = list.length ? list.map(r=>`<div class="task"><span class="check">${r.status==="completed"?"✓":"!"}</span><span><b>${esc(r.title)}</b><br><span class="muted small">${esc(r.status)} · ${esc(r.when)}</span></span></div>`).join("")
+    : '<p class="muted small">No runs yet on this device.</p>';
+}
+async function startRun(){
+  const role = $("fRole").value.trim(), location = $("fLocation").value.trim();
+  if(!role || !location){ $("scoutError").innerHTML = '<div class="errbox">Add a role and a location to run a scout.</div>'; return; }
+  $("scoutError").innerHTML = ""; $("clarifyCard").classList.add("hidden");
+  $("runBtn").disabled = true; $("runBtn").textContent = "Running…"; markStep(0);
+  $("scoutStatus").textContent = "Intake → plan → fetch → analyze…";
+  try{
+    const res = await apiFetch("/api/runs",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({role, location, seniority:$("fSeniority").value.trim(), work_mode:$("fWorkMode").value.trim()})});
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.detail || "Run failed");
+    currentThread = data.thread_id;
+    if(data.status === "paused"){
+      currentQuestions = (data.interrupt && data.interrupt.questions) || [];
+      $("clarifyQuestions").innerHTML = currentQuestions.map((q,i)=>
+        `<label class="fl">${esc(q)}</label><input type="text" id="ans-${i}" placeholder="Your answer" autocomplete="off">`).join("");
+      $("clarifyCard").classList.remove("hidden"); markStep(1);
+      $("scoutStatus").textContent = "Paused — answers needed to continue.";
+      $("clarifyCard").scrollIntoView({behavior:"smooth", block:"center"});
+      saveRecent({thread_id:currentThread, title:role+" · "+location, status:"paused", when:new Date().toLocaleDateString()});
+    } else {
+      markStep(6); $("scoutStatus").textContent = "Done — brief ready.";
+      showBrief(data.state, data.thread_id);
+      saveRecent({thread_id:currentThread, title:role+" · "+location, status:"completed", when:new Date().toLocaleDateString()});
+      go("brief");
+    }
+  }catch(e){ $("scoutError").innerHTML = `<div class="errbox">${esc(e.message)}</div>`; $("scoutStatus").textContent = "Something went wrong."; markStep(-1); }
+  finally{ $("runBtn").disabled = false; $("runBtn").textContent = "Run Scout"; }
+}
+async function resumeRun(){
+  $("resumeError").innerHTML = ""; $("resumeBtn").disabled = true; markStep(2);
+  $("scoutStatus").textContent = "Resuming — planning and fetching…";
+  const answers = {};
+  currentQuestions.forEach((q,i)=>{ answers[q] = ($("ans-"+i)?.value||"").trim(); });
+  try{
+    const res = await apiFetch(`/api/runs/${currentThread}/resume`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers})});
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.detail || "Resume failed");
+    if(data.status === "paused"){ $("resumeError").innerHTML = '<div class="alert">Still paused — please answer every question.</div>'; markStep(1); }
+    else{
+      markStep(6); $("scoutStatus").textContent = "Done — brief ready.";
+      showBrief(data.state, data.thread_id);
+      saveRecent({thread_id:currentThread, title:"Resumed run", status:"completed", when:new Date().toLocaleDateString()});
+      go("brief");
+    }
+  }catch(e){ $("resumeError").innerHTML = `<div class="errbox">${esc(e.message)}</div>`; }
+  finally{ $("resumeBtn").disabled = false; }
+}
+/* Professional audit rendering: clean exception names, collapse repeats,
+   split "Label: detail" into a timeline row. Full raw notes stay in JSON/MD. */
+function cleanNote(n){
+  return String(n)
+    .replace(/\(OpenAIRateLimitError\)/g, "(LLM rate limit — fallback used)")
+    .replace(/\(OpenAIError\)/g, "(LLM unavailable — fallback used)")
+    .replace(/\(ValidationError\)/g, "(malformed LLM output — fallback used)")
+    .replace(/OpenAIRateLimitError/g, "LLM rate limit").replace(/OpenAIError/g, "LLM unavailable")
+    .replace(/Fallback clarity check used \(([^)]*)\)\.?/g, "fallback used")
+    .replace(/LLM analysis failed \(([^)]*)\)/g, "LLM analysis skipped (fallback stats used)")
+    .replace(/LLM brief generation failed \(([^)]*)\)/g, "LLM brief unavailable — deterministic brief used")
+    .replace(/Tool-calling loop failed \(([^)]*)\)/g, "Tool-calling unavailable — deterministic fetch used");
+}
+function renderRunNotes(notes){
+  if(!notes.length) return '<p class="muted small">—</p>';
+  const cleaned = notes.map(cleanNote);
+  const groups = [];
+  for(const n of cleaned){
+    const key = n.slice(0, 70);
+    const last = groups[groups.length - 1];
+    if(last && last.key === key) last.count++;
+    else groups.push({key, text: n, count: 1});
+  }
+  return groups.map(g=>{
+    const warn = /failed|unavailable|rate limit|fallback|DEMO|limited|0 postings|No postings|skipped/i.test(g.text);
+    const idx = g.text.indexOf(": ");
+    const label = idx > 0 && idx < 34 ? g.text.slice(0, idx) : "";
+    const body = label ? g.text.slice(idx + 2) : g.text;
+    const mult = g.count > 1 ? ` <span class="badge b-medium">×${g.count}</span>` : "";
+    return `<div class="titem${warn ? " warn" : ""}"><span class="tdot"></span><span>${label ? `<b>${esc(label)}:</b> ` : ""}<span class="tnote">${esc(body)}</span>${mult}</span></div>`;
+  }).join("");
+}
+function showBrief(state, threadId){
+  const brief = state?.brief; if(!brief) return;
+  const stats = state?.market_stats || {}, postings = state?.sample_postings || [];
+  $("briefTitle").textContent = brief.role + " — " + brief.location;
+  $("briefSub").textContent = threadId ? ("Run " + threadId) : "Sample brief";
+  $("briefSummary").textContent = brief.summary || "";
+  $("stPostings").textContent = stats.relevant_postings ?? "—";
+  $("stEmployers").textContent = stats.unique_employers ?? "—";
+  $("stDisclosure").textContent = Math.round((stats.salary_disclosure_rate||0)*100) + "%";
+  const oc = brief.hiring_outlook || {};
+  $("outlookBadge").textContent = oc.label || "—";
+  $("outlookBadge").className = "badge " + (oc.label==="Favourable" ? "b-high" : oc.label==="Hard to fill" ? "b-low" : "b-medium");
+  $("outlookText").textContent = oc.reason || "—";
+  $("insightsList").innerHTML = (brief.insights||[]).map((ins,i)=>`
+    <div class="insight"><span class="badge ${"b-"+String(ins.confidence||"Low").toLowerCase()}" style="float:right">${esc(ins.confidence)}</span>
+    <b>${i+1}.</b> ${esc(ins.text)}
+    <div class="muted small">Evidence: ${esc(ins.evidence_count)} postings — ${esc(ins.evidence_basis||"")}</div></div>`).join("");
+  const rec = brief.recommendations || {};
+  $("recList").innerHTML =
+    `<div class="lrow"><span class="muted">Suggested title</span><b>${esc(rec.suggested_job_title||"—")}</b></div>
+     <div class="lrow"><span class="muted">Salary band</span><b>${esc(rec.salary_band||"—")}</b></div>
+     <div class="lrow"><span class="muted">Lead skills</span><span style="text-align:right">${esc((rec.top_skills_to_lead||[]).join(", ")||"—")}</span></div>` +
+    (rec.notes ? `<p class="muted small">${esc(rec.notes)}</p>` : "");
+  // Evidence: demand tiles + empty state + comp confidence (same thresholds as backend)
+  const relevant = stats.relevant_postings || 0;
+  $("evEmpty").classList.toggle("hidden", relevant > 0);
+  $("evRecent").textContent = stats.recent_postings_30d ?? "—";
+  $("evEmployers").textContent = stats.unique_employers ?? "—";
+  $("evFetched").textContent = stats.total_fetched ?? "—";
+  $("evRecentBar").style.width = relevant ? Math.min(100, Math.round((stats.recent_postings_30d||0)/relevant*100)) + "%" : "0%";
+  $("evDemandText").textContent = relevant
+    ? `${relevant} relevant postings across ${stats.unique_employers||0} employers (${stats.recent_postings_30d||0} in the last 30 days).`
+    : "No relevant postings matched this search.";
+  const discRate = stats.salary_disclosure_rate || 0;
+  const compConf = (stats.salary_count>=50 && discRate>=0.5) ? "High" : (stats.salary_count>=15 && discRate>=0.2) ? "Medium" : "Low";
+  const cb = $("compBadge");
+  cb.textContent = compConf + " confidence";
+  cb.className = "badge b-" + compConf.toLowerCase();
+  cb.classList.toggle("hidden", !stats.salary_count);
+  const cur = stats.salary_currency || "USD";
+  $("salaryCurrency").textContent = cur + " / year · " + Math.round(discRate*100) + "% disclosed";
+  $("salaryMedian").textContent = money(stats.salary_median, cur) + " median";
+  $("salaryRangeText").textContent = stats.salary_median==null ? "Not enough disclosed salary data."
+    : `P25 ${money(stats.salary_p25,cur)} – P75 ${money(stats.salary_p75,cur)} · range ${money(stats.salary_min,cur)} – ${money(stats.salary_max,cur)} · ${stats.salary_count} salaries`;
+  if(stats.salary_min!=null && stats.salary_max>stats.salary_min){
+    const bar = $("salaryRangeBar");
+    bar.style.left = Math.max(0,(stats.salary_p25-stats.salary_min)/(stats.salary_max-stats.salary_min)*100) + "%";
+    bar.style.width = Math.max(4,(stats.salary_p75-stats.salary_p25)/(stats.salary_max-stats.salary_min)*100) + "%";
+  }
+  const skills = stats.top_skills || [], max = Math.max(1, ...skills.map(s=>s.count));
+  $("skillBars").innerHTML = skills.slice(0,7).map(s=>`<div class="barwrap"><div class="bar" style="height:${Math.max(8,s.count/max*100)}px"></div><label>${esc(s.skill.split(" ")[0])}</label></div>`).join("") || '<p class="muted small">No skills detected.</p>';
+  const colors = ["#6C4CF1","#1DB954","#F5A623","#3B82F6","#EC4899","#14B8A6","#8B5CF6"];
+  $("skillLegend").innerHTML = skills.slice(0,7).map((s,i)=>{
+    const pct = stats.relevant_postings ? Math.round(s.count/stats.relevant_postings*100) : 0;
+    return `<div class="lrow"><span><span class="dot" style="background:${colors[i%colors.length]}"></span>${esc(s.skill)}</span><b>${s.count} · ${pct}%</b></div>`;
+  }).join("");
+  $("employerList").innerHTML = (stats.top_employers||[]).slice(0,8).map(e=>`<div class="lrow"><span>${esc(e.skill)}</span><b>${e.count}</b></div>`).join("") || '<p class="muted small">—</p>';
+  $("runNotes").innerHTML = renderRunNotes(brief.run_notes||[]);
+  $("auditCount").textContent = "(" + (brief.run_notes||[]).length + " steps)";
+  $("postingsList").innerHTML = postings.length ? postings.map(p=>`
+    <button class="runrow" onclick="window.open('${esc(p.redirect_url||"#")}','_blank')"><span class="thumb">${esc(initials(p.company))}</span>
+    <span><b>${esc(p.title||"—")}</b><br><span class="muted small">${esc(p.company||"")} · ${esc(p.location||"")} · ${esc(p.created||"")}${p.salary_min?` · ${money(p.salary_min,p.salary_currency||cur)}–${money(p.salary_max,p.salary_currency||cur)}`:""}</span></span><span class="chev">›</span></button>`).join("")
+    : '<p class="muted small">Individual postings aren’t bundled with samples. Live runs list them here; their counts and medians are in Evidence.</p>';
+  $("briefJson").textContent = JSON.stringify(brief, null, 2);
+  window_._exportData = {brief, stats, markdown: state?.brief_markdown || "", threadId};
+  $("exportMsg").textContent = "";
+}
+function toggleExport(ev){
+  ev.stopPropagation();
+  $("exportMenu").classList.toggle("hidden");
+}
+document.addEventListener("click", ()=>{ const m=$("exportMenu"); if(m) m.classList.add("hidden"); });
+function saveBlob(blob, name){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+}
+async function exportBrief(fmt){
+  $("exportMenu").classList.add("hidden");
+  const d = window_._exportData; if(!d){ $("exportMsg").textContent = "No brief loaded."; return; }
+  const base = (d.brief.role||"brief").toString().trim().replace(/\s+/g,"-").toLowerCase() + "-" + (d.brief.location||"").toString().trim().replace(/\s+/g,"-").toLowerCase();
+  try{
+    if(fmt === "pdf"){
+      $("exportMsg").textContent = "Preparing PDF…";
+      const res = await apiFetch("/api/export/pdf",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({brief:d.brief, stats:d.stats})});
+      if(!res.ok) throw new Error("PDF export failed");
+      saveBlob(await res.blob(), base + "-brief.pdf");
+    } else if(fmt === "md"){
+      const md = d.markdown || (d.threadId ? await (await apiFetch(`/api/runs/${d.threadId}/brief.md`)).text() : JSON.stringify(d.brief,null,2));
+      saveBlob(new Blob([md],{type:"text/markdown"}), base + "-brief.md");
+    } else {
+      saveBlob(new Blob([JSON.stringify(d.brief,null,2)],{type:"application/json"}), base + "-brief.json");
+    }
+    $("exportMsg").textContent = "Exported ✓";
+  }catch(e){ $("exportMsg").textContent = e.message; }
+}
+async function loadSamples(){
+  try{
+    const data = await (await apiFetch("/api/samples")).json();
+    const box = $("samplesList");
+    if(!data.samples.length){ box.innerHTML = '<p class="muted small">No samples yet — run a scout first.</p>'; return; }
+    window_._samples = data.samples;
+    box.innerHTML = data.samples.map((s,i)=>{
+      const b = s.brief||{}, st = s.stats||{};
+      const paused = s.clarifications?.questions?.length;
+      return `<button class="runrow" onclick="openSample(${i})"><span class="thumb">${esc(initials(b.role))}</span>
+        <span><b>${esc(b.role||s.name)} — ${esc(b.location||"")}</b><br>
+        <span class="muted small">${paused ? "Paused for clarification" : "Clear run"} · ${st.relevant_postings||"—"} postings · ${esc((b.hiring_outlook||{}).label||"")}</span></span><span class="chev">›</span></button>`;
+    }).join("");
+    checkApi();
+  }catch(e){ $("samplesList").innerHTML = '<p class="muted small">Samples unavailable — is the API running?</p>'; }
+}
+function openSample(i){
+  const s = window_._samples?.[i]; if(!s) return;
+  showBrief({brief:s.brief, market_stats:s.stats, brief_markdown:s.markdown, sample_postings:[]}, null);
+  go("brief");
+}
+function clearWorkspace(){
+  localStorage.removeItem("ts_recent"); renderRecent();
+  $("infoBox").innerHTML = '<div class="alert">Recent runs cleared on this device.</div>';
+}
+$("bottomnav").style.display = "none";
+checkApi(); renderRecent();
+</script>
+</body>
+</html>

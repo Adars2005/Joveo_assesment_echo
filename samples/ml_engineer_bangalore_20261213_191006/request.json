@@ -1,0 +1,13 @@
+{
+  "thread_id": "run_8e44c65560",
+  "raw_request": "ml engineer, bangalore",
+  "request": {
+    "role": "ml engineer",
+    "location": "bangalore",
+    "seniority": null,
+    "work_mode": null,
+    "currency": null,
+    "country_code": null,
+    "raw_text": "ml engineer, bangalore"
+  }
+}

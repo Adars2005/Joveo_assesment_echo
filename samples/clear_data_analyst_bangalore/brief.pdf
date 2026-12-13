@@ -1,0 +1,106 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F3 3 0 R /F4 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 4357 >>
+stream
+BT /F4 15 Tf 1 0 0 1 48 779 Tm (Talent Market Brief: Data Analyst - Bangalore) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 764 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 747 Tm (Summary) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 732 Tm (Based on 37 relevant postings for Data Analyst in Bangalore, the market shows active hiring) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 717 Tm (activity. Salary disclosure is 13.5% \(5 postings with pay data\), and top demanded skills) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 702 Tm (include SQL, Communication, Power BI, Python.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 687 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 670 Tm (Market snapshot) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 655 Tm (Postings analyzed: 37 . Employers: 26 . Recent \(30d\): 0 . Salary disclosed: 13.5%) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 640 Tm (Compensation \(INR, annual\): median 800,000 \(P25 504,000 - P75 800,000\)) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 625 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 608 Tm (Key insights) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 593 Tm (1. [Medium | evidence: 37] Demand: 37 relevant postings were found, with 0 posted in the) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 578 Tm (last 30 days across 26 employers.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 563 Tm (   Evidence: Counted from deduped fetched postings \(37 relevant; see run notes for source\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 548 Tm (2. [Low | evidence: 5] Compensation: median pay is Rs.800,000 \(P25 Rs.504,000 - P75 Rs.800,000\)) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 533 Tm (based on disclosed salaries.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 518 Tm (   Evidence: 5 postings with salary out of 37 \(disclosure 13.5%\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 503 Tm (3. [Medium | evidence: 37] Skills: the most requested skills are SQL, Communication, Power) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 488 Tm (BI, Python, Excel, Tableau.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 473 Tm (   Evidence: Skills extracted/counted once per posting across 37 postings.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 458 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 441 Tm (Recommendations) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 426 Tm (Suggested title: Data Analyst) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 411 Tm (Salary band: Rs.504,000 - Rs.800,000 annual \(median Rs.800,000\)) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 396 Tm (Top skills: SQL, Communication, Power BI, Python, Excel, Tableau) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 381 Tm (Use the top skills in the first 5 bullets of the JD and align pay to the P25-P75 band when) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 366 Tm (possible.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 351 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 334 Tm (Hiring outlook) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 319 Tm (Favourable - 37 postings indicate available demand with a manageable level of competition.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 304 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 287 Tm (Run notes) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 272 Tm (- Request intake: role='Data Analyst', location='Bangalore'.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 257 Tm (- Clarity check: clear \(Fallback clarity check used \(OpenAIRateLimitError\).\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 242 Tm (- Search plan: titles=['Data Analyst', 'data analyst'], location='Bangalore', country=in,) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 227 Tm (max_days_old=30.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 212 Tm (- Tool-calling loop failed \(OpenAIRateLimitError\); falling back to deterministic fetch.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 197 Tm (- Deterministic fallback fetch added 39 raw postings.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 182 Tm (- Total raw postings this run: 39; unique after dedupe: 39.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 167 Tm (- Relevance filter \(title must evidence 'Data Analyst'\): kept 37 of 39 deduped postings;) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 152 Tm (dropped examples: ['Analytics and Modeling Senior Analyst', 'Junior Power BI) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 137 Tm (Developer/Analyst'].) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 122 Tm (- Computed deterministic stats: 37 unique postings, 5 salary observations, 26 employers.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 107 Tm (- Analyzing 37 postings in 1 batch\(es\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 92 Tm (- Batch 0 LLM analysis failed \(OpenAIRateLimitError\); deterministic stats still used.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 77 Tm (- LLM brief generation failed \(OpenAIRateLimitError\); used deterministic fallback brief.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 62 Tm (- Role/location analyzed: Data Analyst / Bangalore \(in\).) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F3 3 0 R /F4 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 1307 >>
+stream
+BT /F3 10 Tf 1 0 0 1 48 784 Tm (- Postings analyzed: 37 unique relevant postings \(from 39 fetched\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 769 Tm (- Salary disclosure: 5 postings with salary \(13.5%\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 754 Tm (- No clarification needed; request was clear.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 739 Tm (- Fetch issues \(handled\): Tool-calling loop failed: Error code: 429 - Rate limit exceeded:) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 724 Tm (free-models-per-day. Add 10 credits to unlock 1000 free model requests per day:) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 709 Tm (https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 694 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 677 Tm (Evidence) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 662 Tm (Top employers: Eurofins: 3, IFOCUS SYSTEC \(INDIA\) PVT. LTD.: 2, Thermo Fisher Scientific: 2,) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 647 Tm (Euromonitor International: 2, NTT DATA  Services: 2, Talent Leads Consultants: 2, HARMAN) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 632 Tm (India: 2, BimaKavach: 2) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 617 Tm (Top skills: SQL: 29, Communication: 23, Power BI: 23, Python: 17, Excel: 17, Tableau: 11,) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 602 Tm (Azure: 9, Stakeholder Management: 9, Statistics: 7, Snowflake: 6) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000004811 00000 n 
+0000004947 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+6306
+%%EOF

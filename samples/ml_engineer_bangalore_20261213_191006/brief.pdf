@@ -1,0 +1,105 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F3 3 0 R /F4 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 4525 >>
+stream
+BT /F4 15 Tf 1 0 0 1 48 779 Tm (Talent Market Brief: ml engineer - bangalore) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 764 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 747 Tm (Summary) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 732 Tm (Based on 21 relevant postings for ml engineer in bangalore, the market shows active hiring) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 717 Tm (activity. Salary disclosure is 4.8% \(1 postings with pay data\), and top demanded skills) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 702 Tm (include Machine Learning, Python, PyTorch, CI/CD.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 687 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 670 Tm (Market snapshot) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 655 Tm (Postings analyzed: 21 . Employers: 19 . Recent \(30d\): 0 . Salary disclosed: 4.8%) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 640 Tm (Compensation \(INR, annual\): median 4,750,000 \(P25 4,750,000 - P75 4,750,000\)) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 625 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 608 Tm (Key insights) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 593 Tm (1. [Medium | evidence: 21] Demand: 21 relevant postings were found, with 0 posted in the) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 578 Tm (last 30 days across 19 employers.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 563 Tm (   Evidence: Counted from deduped fetched postings \(21 relevant; see run notes for source\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 548 Tm (2. [Low | evidence: 1] Compensation: median pay is Rs.4,750,000 \(P25 Rs.4,750,000 - P75) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 533 Tm (Rs.4,750,000\) based on disclosed salaries.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 518 Tm (   Evidence: 1 postings with salary out of 21 \(disclosure 4.8%\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 503 Tm (3. [Medium | evidence: 21] Skills: the most requested skills are Machine Learning, Python,) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 488 Tm (PyTorch, CI/CD, TensorFlow, LLMs.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 473 Tm (   Evidence: Skills extracted/counted once per posting across 21 postings.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 458 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 441 Tm (Recommendations) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 426 Tm (Suggested title: ml engineer) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 411 Tm (Salary band: Rs.4,750,000 - Rs.4,750,000 annual \(median Rs.4,750,000\)) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 396 Tm (Top skills: Machine Learning, Python, PyTorch, CI/CD, TensorFlow, LLMs) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 381 Tm (Use the top skills in the first 5 bullets of the JD and align pay to the P25-P75 band when) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 366 Tm (possible.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 351 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 334 Tm (Hiring outlook) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 319 Tm (Favourable - 21 postings indicate available demand with a manageable level of competition.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 304 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 287 Tm (Run notes) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 272 Tm (- Request intake: role='ml engineer', location='bangalore'.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 257 Tm (- Clarity check: clear \(Fallback clarity check used \(OpenAIRateLimitError\).\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 242 Tm (- Search plan: titles=['ml engineer'], location='bangalore', country=in, max_days_old=30.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 227 Tm (- Tool-calling loop failed \(OpenAIRateLimitError\); falling back to deterministic fetch.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 212 Tm (- Deterministic fallback fetch added 28 raw postings.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 197 Tm (- Total raw postings this run: 28; unique after dedupe: 28.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 182 Tm (- Relevance filter \(title must evidence 'ml engineer'\): kept 21 of 28 deduped postings;) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 167 Tm (dropped examples: ['Data Scientist/Machine Learning Engineer', 'AI STEM Engineer in) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 152 Tm (Bangalore, Hyderabad', 'Machine Learning Engineer \(Vision AI\) , Bengaluru, India , ? , ? On-) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 137 Tm (site', 'AI Engineer-Internal-1', 'Staff Software Engineer, Machine Learning'].) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 122 Tm (- Computed deterministic stats: 21 unique postings, 1 salary observations, 19 employers.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 107 Tm (- Analyzing 21 postings in 1 batch\(es\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 92 Tm (- Batch 0 LLM analysis failed \(OpenAIRateLimitError\); deterministic stats still used.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 77 Tm (- LLM brief generation failed \(OpenAIRateLimitError\); used deterministic fallback brief.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 62 Tm (- Role/location analyzed: ml engineer / bangalore \(in\).) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F3 3 0 R /F4 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 1184 >>
+stream
+BT /F3 10 Tf 1 0 0 1 48 784 Tm (- Postings analyzed: 21 unique relevant postings \(from 28 fetched\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 769 Tm (- Salary disclosure: 1 postings with salary \(4.8%\).) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 754 Tm (- No clarification needed; request was clear.) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 739 Tm (- Fetch issues \(handled\): Tool-calling loop failed: Error code: 429 - Rate limit exceeded:) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 724 Tm (free-models-per-day. Add 10 credits to unlock 1000 free model requests per day:) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 709 Tm (https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 694 Tm () Tj ET
+BT /F4 12 Tf 1 0 0 1 48 677 Tm (Evidence) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 662 Tm (Top employers: IBM: 2, UST: 2, Tejas Networks: 1, Uber: 1, Smartsheet: 1, HuntingCube: 1,) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 647 Tm (Signify Netherlands B.V.: 1, MNR Solutions Pvt Ltd: 1) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 632 Tm (Top skills: Machine Learning: 16, Python: 16, PyTorch: 10, CI/CD: 9, TensorFlow: 9, LLMs: 9,) Tj ET
+BT /F3 10 Tf 1 0 0 1 48 617 Tm (Docker: 9, AWS: 9, scikit-learn: 8, SQL: 8) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000004979 00000 n 
+0000005115 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+6351
+%%EOF

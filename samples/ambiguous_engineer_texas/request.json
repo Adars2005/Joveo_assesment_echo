@@ -1,0 +1,13 @@
+{
+  "thread_id": "run_921eadeaca",
+  "raw_request": "Engineer, Texas",
+  "request": {
+    "role": "Software Engineer",
+    "location": "Austin",
+    "seniority": null,
+    "work_mode": null,
+    "currency": null,
+    "country_code": "us",
+    "raw_text": "Engineer, Texas"
+  }
+}

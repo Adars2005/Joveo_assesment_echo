@@ -1,0 +1,10 @@
+{
+  "questions": [
+    "Which specific role/function do you mean (e.g., software engineer, civil engineer, data analyst)?",
+    "Which city or metro area in Texas should we focus on (or should we use the whole region)?"
+  ],
+  "answers": {
+    "Which specific role/function do you mean (e.g., software engineer, civil engineer, data analyst)?": "Software Engineer",
+    "Which city or metro area in Texas should we focus on (or should we use the whole region)?": "Austin"
+  }
+}

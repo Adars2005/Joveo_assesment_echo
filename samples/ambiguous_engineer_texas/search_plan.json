@@ -1,0 +1,18 @@
+{
+  "role_canonical": "Software Engineer",
+  "title_variants": [
+    "Software Engineer",
+    "software engineer",
+    "Software Developer"
+  ],
+  "location_query": "Austin",
+  "country_code": "us",
+  "max_days_old": 30,
+  "target_postings": 80,
+  "seniority": null,
+  "work_mode": null,
+  "currency": null,
+  "notes": [
+    "Fallback plan used (LLM unavailable)."
+  ]
+}

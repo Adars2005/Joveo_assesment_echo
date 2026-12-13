@@ -1,0 +1,131 @@
+{
+  "total_fetched": 28,
+  "total_unique": 21,
+  "relevant_postings": 21,
+  "recent_postings_30d": 0,
+  "unique_employers": 19,
+  "top_employers": [
+    {
+      "skill": "IBM",
+      "count": 2
+    },
+    {
+      "skill": "UST",
+      "count": 2
+    },
+    {
+      "skill": "Tejas Networks",
+      "count": 1
+    },
+    {
+      "skill": "Uber",
+      "count": 1
+    },
+    {
+      "skill": "Smartsheet",
+      "count": 1
+    },
+    {
+      "skill": "HuntingCube",
+      "count": 1
+    },
+    {
+      "skill": "Signify Netherlands B.V.",
+      "count": 1
+    },
+    {
+      "skill": "MNR Solutions Pvt Ltd",
+      "count": 1
+    },
+    {
+      "skill": "Hitachi Global",
+      "count": 1
+    },
+    {
+      "skill": "HP",
+      "count": 1
+    }
+  ],
+  "top_skills": [
+    {
+      "skill": "Machine Learning",
+      "count": 16
+    },
+    {
+      "skill": "Python",
+      "count": 16
+    },
+    {
+      "skill": "PyTorch",
+      "count": 10
+    },
+    {
+      "skill": "CI/CD",
+      "count": 9
+    },
+    {
+      "skill": "TensorFlow",
+      "count": 9
+    },
+    {
+      "skill": "LLMs",
+      "count": 9
+    },
+    {
+      "skill": "Docker",
+      "count": 9
+    },
+    {
+      "skill": "AWS",
+      "count": 9
+    },
+    {
+      "skill": "scikit-learn",
+      "count": 8
+    },
+    {
+      "skill": "SQL",
+      "count": 8
+    },
+    {
+      "skill": "Azure",
+      "count": 8
+    },
+    {
+      "skill": "Communication",
+      "count": 7
+    },
+    {
+      "skill": "Apache Spark",
+      "count": 6
+    },
+    {
+      "skill": "Kubernetes",
+      "count": 6
+    },
+    {
+      "skill": "Statistics",
+      "count": 6
+    }
+  ],
+  "salary_count": 1,
+  "salary_disclosure_rate": 0.0476,
+  "salary_currency": "INR",
+  "salary_min": 4750000.0,
+  "salary_max": 4750000.0,
+  "salary_median": 4750000.0,
+  "salary_p25": 4750000.0,
+  "salary_p75": 4750000.0,
+  "sample_titles": [
+    "Staff Engineer-AI/ML",
+    "Sr ML Engineer",
+    "Senior AI/ML Ops Engineer (Hybrid in Bangalore)",
+    "AI/ML Engineering Lead",
+    "Lead ML Operations Engineer",
+    "Senior Machine Learning Engineer - Generative AI, ML Engineer, Chatbot",
+    "ML Engineer-Advanced Analytics",
+    "AI/ML Engineer(s)-61060",
+    "Specialist I - ML Engineering",
+    "AI & Ml Engineer"
+  ]
+}

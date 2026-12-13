@@ -1,0 +1,21 @@
+{
+  "thread_id": "run_8e44c65560",
+  "run_notes": [
+    "Request intake: role='ml engineer', location='bangalore'.",
+    "Clarity check: clear (Fallback clarity check used (OpenAIRateLimitError).).",
+    "Search plan: titles=['ml engineer'], location='bangalore', country=in, max_days_old=30.",
+    "Tool-calling loop failed (OpenAIRateLimitError); falling back to deterministic fetch.",
+    "Deterministic fallback fetch added 28 raw postings.",
+    "Total raw postings this run: 28; unique after dedupe: 28.",
+    "Relevance filter (title must evidence 'ml engineer'): kept 21 of 28 deduped postings; dropped examples: ['Data Scientist/Machine Learning Engineer', 'AI STEM Engineer in Bangalore, Hyderabad', 'Machine Learning Engineer (Vision AI) , Bengaluru, India , • , • On-site', 'AI Engineer-Internal-1', 'Staff Software Engineer, Machine Learning'].",
+    "Computed deterministic stats: 21 unique postings, 1 salary observations, 19 employers.",
+    "Analyzing 21 postings in 1 batch(es).",
+    "Batch 0 LLM analysis failed (OpenAIRateLimitError); deterministic stats still used.",
+    "LLM brief generation failed (OpenAIRateLimitError); used deterministic fallback brief.",
+    "Brief generated (structured JSON + Markdown)."
+  ],
+  "fetch_errors": [
+    "Tool-calling loop failed: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+  ],
+  "broaden_history": []
+}

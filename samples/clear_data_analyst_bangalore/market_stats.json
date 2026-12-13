@@ -1,0 +1,131 @@
+{
+  "total_fetched": 39,
+  "total_unique": 37,
+  "relevant_postings": 37,
+  "recent_postings_30d": 0,
+  "unique_employers": 26,
+  "top_employers": [
+    {
+      "skill": "Eurofins",
+      "count": 3
+    },
+    {
+      "skill": "IFOCUS SYSTEC (INDIA) PVT. LTD.",
+      "count": 2
+    },
+    {
+      "skill": "Thermo Fisher Scientific",
+      "count": 2
+    },
+    {
+      "skill": "Euromonitor International",
+      "count": 2
+    },
+    {
+      "skill": "NTT DATA  Services",
+      "count": 2
+    },
+    {
+      "skill": "Talent Leads Consultants",
+      "count": 2
+    },
+    {
+      "skill": "HARMAN India",
+      "count": 2
+    },
+    {
+      "skill": "BimaKavach",
+      "count": 2
+    },
+    {
+      "skill": "First Citizens India",
+      "count": 2
+    },
+    {
+      "skill": "Alstom",
+      "count": 2
+    }
+  ],
+  "top_skills": [
+    {
+      "skill": "SQL",
+      "count": 29
+    },
+    {
+      "skill": "Communication",
+      "count": 23
+    },
+    {
+      "skill": "Power BI",
+      "count": 23
+    },
+    {
+      "skill": "Python",
+      "count": 17
+    },
+    {
+      "skill": "Excel",
+      "count": 17
+    },
+    {
+      "skill": "Tableau",
+      "count": 11
+    },
+    {
+      "skill": "Azure",
+      "count": 9
+    },
+    {
+      "skill": "Stakeholder Management",
+      "count": 9
+    },
+    {
+      "skill": "Statistics",
+      "count": 7
+    },
+    {
+      "skill": "Snowflake",
+      "count": 6
+    },
+    {
+      "skill": "Machine Learning",
+      "count": 5
+    },
+    {
+      "skill": "ETL",
+      "count": 5
+    },
+    {
+      "skill": "Agile",
+      "count": 5
+    },
+    {
+      "skill": "Data Modeling",
+      "count": 4
+    },
+    {
+      "skill": "AWS",
+      "count": 3
+    }
+  ],
+  "salary_count": 5,
+  "salary_disclosure_rate": 0.1351,
+  "salary_currency": "INR",
+  "salary_min": 480000.0,
+  "salary_max": 1200000.0,
+  "salary_median": 800000.0,
+  "salary_p25": 504000.0,
+  "salary_p75": 800000.0,
+  "sample_titles": [
+    "Data Analyst - Powerbi, Power Query",
+    "Data Analyst – Analytics Engineering & AI",
+    "Senior Data Analyst, Ingredients (6 Months Fixed Contract)",
+    "Business and Data analyst",
+    "Data Analyst (Power BI, Python, SQL)- Internal Audit domain, Bangalore",
+    "Analyst- MDM Data Steward",
+    "BimaKavach Data Analyst Job in Bengaluru, Karnataka | Apply Now",
+    "Lead Data Analyst – Enterprise Data & Analytics",
+    "Senior Data Analyst (SQL, Power BI)",
+    "Project Warranty Data Analyst [RS eLOCO]"
+  ]
+}
