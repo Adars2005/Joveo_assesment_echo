@@ -1,0 +1,15 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.log
+.node_modules/
+samples/*/raw_postings.json
+.vercel/
+_*.py
+_test_render.pdf
+_batch_test.pdf
