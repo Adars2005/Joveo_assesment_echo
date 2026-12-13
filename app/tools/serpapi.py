@@ -25,8 +25,24 @@ SERPAPI_URL = "https://serpapi.com/search.json"
 _CURRENCY_BY_SYMBOL = {"$": "USD", "₹": "INR", "£": "GBP", "€": "EUR", "¥": "JPY", "A$": "AUD", "C$": "CAD"}
 
 
+# Dual-key rotation: primary key first, fallback key only on error/rate-limit
+# (not on legitimately empty results — that would burn quota for the same answer).
+# Multiple spellings accepted so .env naming stays forgiving.
+PRIMARY_KEY_ENVS = ("SERPAPI_API_KEY", "SERP_API_KEY")
+FALLBACK_KEY_ENVS = ("SERPAPI_API_KEY2", "SERPAPI_KEY_2", "SERPAPI_API_KEY_2", "SERP_API_KEY_2", "SERP_API_KEY2")
+
+
+def serpapi_keys() -> list[str]:
+    keys: list[str] = []
+    for name in PRIMARY_KEY_ENVS + FALLBACK_KEY_ENVS:
+        v = os.getenv(name, "").strip()
+        if v and v not in keys:
+            keys.append(v)
+    return keys
+
+
 def serpapi_configured() -> bool:
-    return bool(os.getenv("SERPAPI_API_KEY", "").strip())
+    return bool(serpapi_keys())
 
 
 def parse_posted_at(text: str | None, now: datetime | None = None) -> str | None:
@@ -147,7 +163,8 @@ def _gl_for(country: str) -> str | None:
     return gl if gl in GL_SUPPORTED else None
 
 
-def search_google_jobs(
+def _fetch_with_key(
+    api_key: str,
     role: str,
     location: str,
     country: str = "us",
@@ -156,14 +173,7 @@ def search_google_jobs(
     max_days_old: int = 30,
     next_page_token: Optional[str] = None,
 ) -> dict[str, Any]:
-    """Fetch one page (10 results) from SerpApi Google Jobs.
-
-    Returns postings plus `next_page_token` for the following page so the
-    caller can paginate without the discontinued `start` offset.
-    """
-    api_key = os.getenv("SERPAPI_API_KEY", "").strip()
-    if not api_key:
-        return {"ok": False, "error": "Missing SERPAPI_API_KEY. Set it in .env.", "postings": [], "count": 0}
+    """Fetch one page (10 results) with a specific SerpApi key."""
 
     query = f"{role} jobs" + (f" in {location}" if location else "")
     params: dict[str, Any] = {
@@ -225,3 +235,38 @@ def search_google_jobs(
             last_err = str(e)
             time.sleep(0.8 * (attempt + 1))
     return {"ok": False, "error": f"SerpApi request failed after retries: {last_err}", "postings": [], "count": 0}
+
+
+def search_google_jobs(
+    role: str,
+    location: str,
+    country: str = "us",
+    page: int = 1,
+    results_per_page: int = 10,
+    max_days_old: int = 30,
+    next_page_token: Optional[str] = None,
+) -> dict[str, Any]:
+    """Fetch one page from SerpApi Google Jobs with dual-key rotation.
+
+    Primary key (SERPAPI_API_KEY) is tried first. The fallback key
+    (SERPAPI_API_KEY2) is used only when the primary errors (rate limit,
+    quota, 5xx after retries) — not when Google legitimately returns no
+    results for the query, where a second key would burn quota for the
+    same empty answer. Returns postings plus `next_page_token`, and
+    `serpapi_key_index` (1=primary, 2=fallback) for traceability.
+    """
+    keys = serpapi_keys()
+    if not keys:
+        return {"ok": False, "error": "Missing SERPAPI_API_KEY (primary) / SERPAPI_API_KEY2 (fallback). Set them in .env.", "postings": [], "count": 0}
+
+    last: dict[str, Any] = {"ok": False, "error": "no keys tried", "postings": [], "count": 0}
+    for idx, key in enumerate(keys, start=1):
+        result = _fetch_with_key(key, role, location, country, page, results_per_page, max_days_old, next_page_token)
+        result["serpapi_key_index"] = idx
+        if result.get("ok"):
+            return result
+        last = result
+        err = str(result.get("error") or "")
+        if "hasn't returned any results" in err:
+            return result  # genuine empty result — other key would agree; save quota
+    return last

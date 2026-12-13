@@ -95,14 +95,16 @@ def health():
     import os
 
     from app.services.demo_data import demo_enabled
+    from app.tools.serpapi import serpapi_keys
 
     return {
         "ok": True,
         "llm_provider": "openrouter",
         "llm_model": os.getenv("OPENROUTER_MODEL") or os.getenv("MODEL_NAME") or "openrouter/free",
         "llm_configured": bool(os.getenv("OPENROUTER_API_KEY")),
-        "jobs_provider": "serpapi" if os.getenv("SERPAPI_API_KEY") else "adzuna",
-        "serpapi_configured": bool(os.getenv("SERPAPI_API_KEY")),
+        "jobs_provider": "serpapi" if serpapi_keys() else "adzuna",
+        "serpapi_configured": bool(serpapi_keys()),
+        "serpapi_keys_count": len(serpapi_keys()),
         "adzuna_configured": bool(os.getenv("ADZUNA_APP_ID") and os.getenv("ADZUNA_APP_KEY")),
         "demo_data_enabled": demo_enabled(),
     }
