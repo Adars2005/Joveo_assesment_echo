@@ -13,3 +13,4 @@ samples/*/raw_postings.json
 _*.py
 _test_render.pdf
 _batch_test.pdf
+samples/*_20*
