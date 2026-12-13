@@ -1,61 +1,34 @@
-# Talent Market Scout Agent — 1-Page Write-Up
+# Talent Market Scout Agent — Write-up
 
-## Problem
-CSMs answer the same three questions at the start of every hiring campaign —
-*how competitive is this role here, what should we pay, which skills should lead
-the JD?* — manually, slowly, and without traceable evidence. The fix must be
-fast, consistent, and defensible to a client.
+*Adarsh · Live demo: https://where-is-capital.vercel.app · Code: https://github.com/Adars2005/WhereIsCapital*
 
-## Idea
-A LangGraph agent that accepts a free-form request, pauses only when it is
-genuinely ambiguous, fetches real postings with a jobs-API tool, and produces a
-structured brief whose every number is computed in Python from counted postings.
+## What I built
 
-## Architecture & state rationale
-`StateGraph`: `intake → clarify_router → (clarify | plan) → fetch ⇄ broaden
-(max 2) → analyze → brief`. `AgentState` (TypedDict) mirrors the data flow:
-request → clarification Q&A → search plan + broaden attempts → raw/deduped
-postings + fetch errors → batch analyses + deterministic `market_stats` → brief
-+ markdown + run notes. Two conditional edges encode the two real decisions:
-*clear-or-ask* and *enough-or-broaden*. `MemorySaver` on a `thread_id` makes
-pause/resume exact: `interrupt()` in the clarify node, `Command(resume=...)`
-in the runner/UI. All logic-driving LLM outputs are Pydantic models via
-`with_structured_output` (`ClarityDecision`, `SearchPlan`, `BatchAnalysis`,
-`MarketBrief`); fetch is a model-bound `@tool` (`search_jobs`, SerpApi Google Jobs via httpx with `next_page_token` pagination, Adzuna as automatic fallback — one normalized posting shape behind a dispatcher)
-with retries/backoff), with a deterministic direct-fetch fallback.
+Every hiring campaign at Joveo starts with the same three questions: how competitive is this role, what should we pay, and which skills should the job description lead with? I built a small agent that answers them from real job postings instead of gut feeling. You type something like "Data Analyst, Bangalore" and get a short market brief back — demand, pay range, skills that matter, and one honest hiring outlook — with every number traceable to postings the agent actually saw.
 
-Key stance: **the LLM extracts, Python counts.** Medians, P25–P75, disclosure
-rate, employer and skill counts are deterministic code over deduped postings
-(skill counted once per posting, alias-canonicalized). Confidence is rule-based
-(High ≥50 postings; Medium 15–49; Low <15; compensation additionally gated on
-salary-disclosure ≥50%/20%), and the outlook is exactly one of
-Favourable/Competitive/Hard to fill with a metric-grounded reason. Analysis is
-batched (60/batch) so >200 postings stay within context; stats always cover all
-postings even if only the first batches get LLM analysis.
+## How it works
 
-## Failure modes (honest)
-- **No/thin data:** broaden twice (wider titles, 30→90-day window), then brief
-  with Low confidence and an explicit limitation note — never loop forever.
-- **Messy pay:** hourly/monthly salaries are annualized (×2080/×260/×12) and
-  disclosed in run notes; sparse disclosure ⇒ no fake band.
-- **API/LLM failures:** retries with backoff; every node has a deterministic
-  fallback, so a run degrades to a weaker-but-real brief instead of crashing.
-  Missing SerpApi/Adzuna keys ⇒ labelled `demo-fixture` postings (see run notes), so
-  the demo is honest offline and live with keys.
-- **Vague answers:** merged best-effort via LLM (or keyword fallback), recorded
-  as assumptions in run notes.
-- **Checkpointer:** default MemorySaver loses paused threads on restart;
-  `CHECKPOINTER=sqlite` makes local threads durable. On serverless a cold
-  start between pause and resume can still drop the thread (per-instance
-  storage) — clear runs/exports unaffected.
-- **Provider coverage:** Google Jobs (SerpApi) has no NZ coverage (validated
-  live: any Auckland title returns zero; `gl=nz` is rejected). The agent
-  reports honest zero evidence; Adzuna fallback covers NZ when keyed.
+The agent is a LangGraph graph with eight steps: intake, a clarity check, planning, fetching, analysis, and writing the brief. I kept all important data in one typed state object, grouped by stage (input, clarifying questions, search plan, postings, stats, output). That way the two decisions that matter are visible as graph edges, not buried in code: *"Is this request clear enough?"* and *"Do we have enough postings, or should we search broader (max twice)?"*
 
-## What's next
-Embedding-based relevance filtering (current title-token heuristic is
-deliberately conservative); multi-currency conversion; a managed Postgres
-checkpointer + Store backend for multi-instance serving; `Send` is already
-used for batch fan-out — next would be streaming partial results to the UI.
-Core first — graph, HITL, tool calling, structured output, samples — was the
-priority throughout and remains the submission's strength.
+One choice shaped everything else: **the LLM understands and writes, Python counts.** The model parses requests, decides clarity, plans searches, calls the jobs tool, and drafts the brief. But medians, salary percentiles, disclosure rates and skill counts are computed by plain Python over the fetched postings. An LLM asked to "calculate the median" will eventually invent one; code that counts rows cannot. The brief node even overwrites the model's evidence counts with the computed ones, so nothing in the final brief can quietly drift from the data.
+
+For data, I used SerpApi's Google Jobs API as primary (with the Adzuna API as automatic fallback) through a LangChain `@tool`, so the model decides which searches to run. Analysis is batched — 60 postings per batch, fanned out in parallel with LangGraph's `Send` — and preferences like currency are remembered across runs with a LangGraph Store.
+
+## The human-in-the-loop part
+
+If a request is vague — "Engineer, Texas" — the graph pauses with `interrupt()`, shows 1–3 targeted questions, and resumes from the exact same point with `Command(resume=...)` on the same thread. Clear requests skip this entirely. There's a second pause too: when the search plan had to be generated by fallback rules (because the LLM was unavailable), the user approves or edits the plan before any fetching happens.
+
+## What went wrong (and what I learned)
+
+Honestly, this project taught me more through failures than successes:
+
+- **Interpreting locations:** I once shipped a version where "Hyderabad (intern, Remote)" became the literal location string, SerpApi rejected every query, and intern searches returned zero postings. Root cause was my own text composition plus a fallback parser — I fixed all three layers (UI format, parser, API-side sanitisation) and added regression tests.
+- **Provider coverage is real:** Google Jobs simply has no New Zealand coverage — every Auckland query returns nothing, whatever the title. The right behaviour was an honest "no evidence" brief, not a workaround. Adzuna covers NZ and sits behind the same dispatcher as fallback.
+- **Relevance is the hard part:** my first Forward Deployed Engineer brief quoted a ₹1.4–2.5L band from generic IT-services postings. Real FDE roles in Hyderabad pay far more. I added a title-evidence filter (and a seniority pass, so intern searches stop returning senior salaries). The median moved to ₹17.8L — from postings that are actually FDE roles.
+- **Free tiers bite:** OpenRouter's daily free quota runs out, so every node has a deterministic fallback and the run notes always say which path produced the brief.
+
+## Trade-offs and what's next
+
+I chose traceability over flashiness throughout: deterministic stats, explicit confidence thresholds (High ≥50 postings, Medium 15–49, Low below that, with pay additionally gated on disclosure rate), and exactly one outlook per brief with a reason grounded in the counts.
+
+With more time I'd replace the title-token relevance heuristic with embedding-based matching, add multi-currency conversion, and move the checkpointer/Store to a managed Postgres so paused runs survive serverless cold starts. But the core — graph, pauses, tool calling, structured brief, samples — is complete, deployed, and tested. That was the priority.
